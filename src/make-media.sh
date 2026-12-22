@@ -26,22 +26,22 @@ WIDE="scale=1600:900:flags=lanczos"
 reel() {
   local N="$WIDE,fps=24,setsar=1,format=yuv420p,setpts=PTS-STARTPTS"
   ffmpeg -v error -y "${REEL[@]}" \
-    -filter_complex "[0:v]$N[a];[1:v]$N[b];[2:v]$N[c];[3:v]$N[d];[4:v]$N[e];[5:v]$N[f];[6:v]$N[g];[7:v]$N[h];[8:v]$N[i];[a][b][c][d][e][f][g][h][i]concat=n=9:v=1[x]" \
+    -filter_complex "[0:v]$N[a];[1:v]$N[b];[2:v]$N[c];[3:v]$N[d];[4:v]$N[e];[5:v]$N[f];[6:v]$N[g];[7:v]$N[h];[a][b][c][d][e][f][g][h]concat=n=8:v=1[x]" \
     -map "[x]" "${Q[@]}" -crf 24 "$O/reel.mp4"
   first reel
 }
 reel_v() {
   local g="" c="" i=0 x
-  for x in .5 .5 .45 .42 .5 .78 .5 .8 .62; do
+  for x in .5 .5 .45 .42 .5 .78 .5 .62; do
     g+="[$i:v]crop=ih*9/16:ih:min(max(iw*$x-ow/2\,0)\,iw-ow):0,scale=720:1280:flags=lanczos,fps=24,setsar=1,format=yuv420p,setpts=PTS-STARTPTS[v$i];"; c+="[v$i]"; i=$((i+1))
   done
-  ffmpeg -v error -y "${REEL[@]}" -filter_complex "$g${c}concat=n=9:v=1[x]" -map "[x]" "${Q[@]}" -crf 26 "$O/reel-v.mp4"
+  ffmpeg -v error -y "${REEL[@]}" -filter_complex "$g${c}concat=n=8:v=1[x]" -map "[x]" "${Q[@]}" -crf 26 "$O/reel-v.mp4"
   first reel-v
 }
 REEL=(-ss 5.6 -t 1 -i $M/kbeauty-serum/drg-tv15.mp4 -ss 5.6 -t 1 -i $M/kbeauty-serum/signiq-tv15.mp4
   -ss 10 -t 2 -i $M/headphone-film/v7.mp4 -ss 2.8 -t 2 -i $M/perfume-film/v5.mp4
   -ss 13 -t 2 -i $M/headphone/nothing-headphone-ad-v1-1080p.mp4 -ss 9.6 -t 2 -i $M/perfume-motion/labomba-motion-v1.mp4
-  -ss 1.2 -t 2 -i $M/drink/ttalkak-20s.mp4 -ss 3.6 -t 2 -i $M/app/loop.mp4
+  -ss 1.2 -t 2 -i $M/drink/ttalkak-20s.mp4
   -framerate 24 -start_number 24 -t 2 -i $L/%03d.webp)
 
 # 세럼 두 편은 구성이 같아서 같은 시각을 잘라 나란히 튼다
@@ -57,7 +57,6 @@ button()  { cut button 25 "$WIDE" headphone/nothing-headphone-ad-v1-1080p@11+8.9
 unfold()  { cut unfold 25 "$WIDE" perfume-motion/labomba-motion-v1@9.4+6.4; }
 soda()    { cut soda 26 "$WIDE" drink/ttalkak-20s@0.3+3.5 drink/ttalkak-20s@11+2 drink/ttalkak-20s@17+2.4; }
 soda_v()  { cut soda-v 29 "scale=720:1280:flags=lanczos" drink/ttalkak-15s-vertical@0+14.8; }
-hamster() { cut hamster-v 29 "scale=720:1280:flags=lanczos" app/hamster-vertical-30s@0+29.8; }
 lens() {
   ffmpeg -v error -y -framerate 20 -start_number 10 -t 5.8 -i $L/%03d.webp -vf "fps=20,format=yuv420p" "${Q[@]}" -crf 23 "$O/lens.mp4"
   ffmpeg -v error -y -i "$L/060.webp" -c:v libwebp -quality 84 "$O/lens.webp"
@@ -70,7 +69,7 @@ seq() {
 seq_button() { seq button headphone/nothing-headphone-ad-v1-1080p 8.05 15.9 8; }
 seq_unfold() { seq unfold perfume-motion/labomba-motion-v1 1.1 14.8 8; }
 
-[ $# -gt 0 ] || set -- reel reel_v serum tempo evening button unfold soda soda_v hamster lens seq_button seq_unfold
+[ $# -gt 0 ] || set -- reel reel_v serum tempo evening button unfold soda soda_v lens seq_button seq_unfold
 for job in "$@"; do
   while [ "$(jobs -rp | wc -l)" -ge 4 ]; do wait -n; done
   "$job" &

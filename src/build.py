@@ -160,7 +160,7 @@ def hero():
         f'<a href="#sc-{w["slug"]}" data-t="{i * REEL_CUT}">{img(w["cover"], "", "", 640)}<i><u></u></i><span>{e(label(w))}</span></a>'
         for i, w in enumerate(WORKS))
     return f"""<section class="hero" id="top" data-cut="{REEL_CUT}">
-<video class="loop cued" muted loop playsinline preload="none" poster="media/home/reel.webp" data-src="media/home/reel.mp4" data-src-tall="media/home/reel-v.mp4" data-poster-tall="media/home/reel-v.webp" width="1600" height="900" aria-label="작품 8개 하이라이트 영상, 소리 없음"></video>
+<video class="loop cued" muted loop playsinline preload="none" poster="media/home/reel.webp" data-src="media/home/reel.mp4" data-src-tall="media/home/reel-v.mp4" data-poster-tall="media/home/reel-v.webp" width="1600" height="900" aria-label="작품 {len(WORKS)}개 하이라이트 영상, 소리 없음"></video>
 <div class="wrap hero-text">
 <h1><span>{e(SITE["headline"][0])}</span> <span>{e(SITE["headline"][1])}</span></h1>
 <p>{e(SITE["intro"])}</p>
@@ -171,11 +171,11 @@ def hero():
 
 WALL = [
     ["kbeauty-serum/loop.mp4", "kbeauty-serum/g-d-satin.webp", "headphone/film-track02.webp", "perfume-film/v5-entrance-frame.webp", "drink/P1.webp",
-     "yunseul-50/g-helix.webp", "headphone-film/film-05-poster.webp", "perfume-motion/style-s5.webp", "app/sf3_cheeks.webp", "kbeauty-serum/g-s-forest.webp"],
-    ["perfume-motion/style-s6.webp", "headphone-film/loop.mp4", "app/sf1_hook.webp", "kbeauty-serum/g-d-hands.webp", "yunseul-50/g-iris.webp",
+     "yunseul-50/g-helix.webp", "headphone-film/film-05-poster.webp", "perfume-motion/style-s5.webp", "headphone/F5.webp", "kbeauty-serum/g-s-forest.webp"],
+    ["perfume-motion/style-s6.webp", "headphone-film/loop.mp4", "drink/P2.webp", "kbeauty-serum/g-d-hands.webp", "yunseul-50/g-iris.webp",
      "headphone/F3.webp", "drink/loop.mp4", "perfume-film/v5-terrace-frame.webp", "headphone-film/film-02-poster.webp", "kbeauty-serum/g-s-pedestal.webp"],
-    ["headphone/loop.mp4", "drink/P2.webp", "perfume-film/v5-spray-frame.webp", "headphone-film/film-04-poster.webp", "kbeauty-serum/g-s-hands.webp",
-     "perfume-motion/loop.mp4", "headphone/F1.webp", "yunseul-50/g-glass.webp", "app/sf2_clockout.webp", "headphone-film/film-03-poster.webp"],
+    ["headphone/loop.mp4", "kbeauty-serum/g-d-pedestal.webp", "perfume-film/v5-spray-frame.webp", "headphone-film/film-04-poster.webp", "kbeauty-serum/g-s-hands.webp",
+     "perfume-motion/loop.mp4", "headphone/F1.webp", "yunseul-50/g-glass.webp", "drink/poster-vertical.webp", "headphone-film/film-03-poster.webp"],
 ]
 POSTER = {"kbeauty-serum/loop.mp4": "kbeauty-serum/signiq-poster.webp", "headphone-film/loop.mp4": "headphone-film/v7-roof.webp",
           "drink/loop.mp4": "drink/poster-wide.webp", "headphone/loop.mp4": "headphone/film-poster.webp", "perfume-motion/loop.mp4": "perfume-motion/style-s2.webp"}
@@ -205,10 +205,6 @@ def chapter(w):
     if slug == "ttalkak-lime-soda":
         body = f"""<div class="bento wrap"><div>{loop("soda", "딸깍 라임 소다 가로 본편")}</div><div>{loop("soda-v", "딸깍 라임 소다 세로 영상")}</div>
 <div>{img("media/drink/P1.webp", "세로 포스터 1")}</div><div>{img("media/drink/brand-sheet.webp", "브랜드 시트")}</div><div>{img("media/drink/P2.webp", "세로 포스터 2")}</div></div>{cap(w)}"""
-    elif kind == "phone":
-        shots = [p for p, _ in w["stills"]]
-        screens = [img(p, "", "", 640) for p in (shots[1], shots[2])] + [loop(w["hero"]["video"], "월급햄스터 세로 본편")] + [img(p, "", "", 640) for p in (shots[3], shots[4])]
-        body = f'<div class="phones" style="background:{w["hero"]["ground"]}">{"".join(f"<div>{s}</div>" for s in screens)}</div>{cap(w)}'
     elif slug == "yunseul-50":
         demo = f'<a class="button line" href="{w["cta"][0]}">{e(w["cta"][1])}</a>'
         body = scrub(w, cap(w, extra=demo), "over")
@@ -284,8 +280,6 @@ def case_hero(w, base):
     text = f'<div class="wrap case-title"><h1>{e(w["title"])}</h1>{meta(w)}<p class="buttons">{"".join(buttons)}</p></div>'
     if h["type"] == "split":
         return f'<section class="case-hero with-split">{split(w, base)}{text}</section>'
-    if h["type"] == "phone":
-        return f'<section class="case-hero with-phone" style="background:{h["ground"]}">{text}<div class="phone">{loop(h["video"], label(w) + " 장면", base)}</div></section>'
     focus = f' style="object-position:{h["focus"]} 50%"' if "focus" in h else ""
     return f'<section class="case-hero">{loop(h["video"], label(w) + " 장면", base, focus)}{text}</section>'
 
@@ -310,7 +304,7 @@ def case(i, w):
     n = WORKS[(i + 1) % len(WORKS)]
     nh = n["hero"]
     video = nh["films"][1]["video"] if nh["type"] == "split" else nh["video"]
-    out.append(f"""<a class="next{" next-phone" if nh["type"] == "phone" else ""}" href="{href(n, base)}" style="--tone:{n["tone"]}">{loop(video, "", base, ' aria-hidden="true"')}
+    out.append(f"""<a class="next" href="{href(n, base)}" style="--tone:{n["tone"]}">{loop(video, "", base, ' aria-hidden="true"')}
 <span class="wrap"><small>다음 작품</small><b>{e(label(n))}</b><small>{e(n["product"])}</small></span></a>""")
     return page(f'{label(w)} — {SITE["name"]}', w["summary"], f'work/{w["slug"]}/', w["cover"],
                 "\n".join(out), base, w["tone"], "case")

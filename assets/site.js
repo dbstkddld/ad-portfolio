@@ -178,7 +178,6 @@
   addEventListener('resize', measure);
   addEventListener('load', measure);
 
-  const phones = $$('.phones > div');
   const top = $('.top');
   let lastY = scrollY;
   let lastT = 0;
@@ -201,13 +200,6 @@
         r.x = -((((-r.x) % r.half) + r.half) % r.half);
         r.row.style.transform = `translate3d(${r.x}px,0,0)`;
       });
-      if (phones.length) {
-        const box = phones[0].parentElement.getBoundingClientRect();
-        if (box.top < vh && box.bottom > 0) {
-          const p = (box.top + box.height / 2 - vh / 2) / vh;
-          phones.forEach((el, i) => { if (i !== 2) el.style.transform = `translateY(${p * (i % 2 ? -90 : 110)}px)`; });
-        }
-      }
     }
     if (pin) {
       const r = strip.getBoundingClientRect();

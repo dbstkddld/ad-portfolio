@@ -77,7 +77,7 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.045em; line-height: 1.06; text-
 .hero h1 { font-size: clamp(50px, 9vw, 168px); line-height: 1; letter-spacing: -.06em; }
 .hero h1 span { display: block; }
 .hero-text p { max-width: 34em; margin-top: clamp(14px, 1.6vw, 24px); font-weight: 500; }
-.strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; padding: clamp(20px, 2.6vw, 36px) var(--pad) 26px; }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; padding: clamp(20px, 2.6vw, 36px) var(--pad) 26px; }
 .strip a { text-decoration: none; }
 .cues img { aspect-ratio: 16 / 9; object-fit: cover; opacity: .55; transition: opacity .4s; }
 .cues :is(.on, a:hover) img { opacity: 1; }
@@ -163,8 +163,6 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.045em; line-height: 1.06; text-
 .bento > :nth-child(3), .bento > :nth-child(5) { aspect-ratio: 4 / 5; }
 .bento > :nth-child(4) img { object-fit: contain; }
 
-.phones { display: grid; grid-template-columns: 1fr 1fr 1.25fr 1fr 1fr; gap: clamp(10px, 1.6vw, 28px); align-items: center; padding: clamp(28px, 4vw, 72px) clamp(20px, 7vw, 150px); overflow: hidden; }
-.phones > div { border-radius: clamp(12px, 1.6vw, 28px); overflow: hidden; box-shadow: 0 24px 60px rgb(90 55 0 / .35); will-change: transform; }
 
 /* 연락 */
 .contact { position: relative; margin-top: 0; min-height: 92svh; display: grid; align-items: end; overflow: hidden; }
@@ -273,7 +271,7 @@ dialog button:hover { background: #fff; color: #0b0b0d; }
 @media (max-width: 900px) {
   .statement, .group-head, .cap, .about { grid-template-columns: minmax(0, 1fr); }
   .statement h2 { grid-row: auto; }
-  .strip { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 128px; overflow-x: auto; scrollbar-width: none; padding-bottom: 20px; }
+  .strip { grid-auto-columns: 128px; overflow-x: auto; scrollbar-width: none; padding-bottom: 20px; }
   .split { height: 118vw; max-height: 80svh; }
   .full > video { height: auto; aspect-ratio: 4 / 5; max-height: 82svh; }
   .places { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 96px; overflow-x: auto; scrollbar-width: none; }
@@ -281,9 +279,6 @@ dialog button:hover { background: #fff; color: #0b0b0d; }
   .bento > :nth-child(2) { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
   .bento > :nth-child(3), .bento > :nth-child(5) { grid-column: span 6; }
   .bento > :nth-child(4) { order: 1; }
-  .phones { grid-template-columns: 1fr 2fr 1fr; padding-inline: 0; gap: 12px; }
-  .phones > :first-child, .phones > :last-child { display: none; }
-  .phones > :nth-child(2) { margin-left: -46%; } .phones > :nth-child(4) { margin-right: -46%; }
   .scrub { height: 300vh; }
   .scrub:not(.over) .cap { gap: 14px; }
   .beats { font-size: 21px; gap: 6px; }
