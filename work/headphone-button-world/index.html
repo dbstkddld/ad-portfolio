@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>버튼 하나에, 세상이 바뀐다 — 광고·모션그래픽 포트폴리오</title>
 <meta name="description" content="롤러를 누르고, 길게 누르고, 돌리고, 패들을 밀 때마다 음악과 화면이 바뀌는 32초 모션그래픽이에요. 재생 버튼으로 시작해 일시정지 버튼으로 끝나요.">
+<meta name="theme-color" content="#17181c">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dbstkddld.github.io/ad-portfolio/work/headphone-button-world/">
 <meta property="og:title" content="버튼 하나에, 세상이 바뀐다 — 광고·모션그래픽 포트폴리오">
@@ -13,36 +14,40 @@
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131211'/%3E%3Cpath d='M12 8.5l12 7.5-12 7.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0d'/%3E%3Cpath d='M12 8.5l12 7.5-12 7.5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="../../assets/wanted-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/lenis.min.js" defer></script>
 <script src="../../assets/site.js" defer></script>
 </head>
-<body>
+<body class="case" style="--tone:#17181c">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top">
 <a class="brand" href="../../index.html">광고·모션그래픽 포트폴리오</a>
-<nav aria-label="주요 메뉴"><a href="../../index.html#sc-headphone-button-world">전체 작품</a><a href="../../index.html#sc-contact">연락</a></nav>
+<nav aria-label="주요 메뉴"><button type="button" class="motion">영상 멈추기</button><a class="open-index" href="../../index.html#work">전체 작품</a><a href="../../index.html#sc-contact">연락</a></nav>
 </header>
 <main id="main">
-<article class="intro wide wrap"><header><h1>버튼 하나에, 세상이 바뀐다</h1>
-<p class="meta">Nothing Headphone (1) Pro<span>3D 모션 32초</span></p></header><div class="films"><figure class="film">
-<video controls playsinline preload="none" poster="../../media/headphone/film-poster.webp" src="../../media/headphone/nothing-headphone-ad-v1-1080p.mp4" width="1920" height="1080" aria-label="본편"></video>
-<figcaption><b>본편</b>32초 9장면, 소리 있음</figcaption>
-</figure></div><div class="about"><div class="lead"><p>롤러를 누르고, 길게 누르고, 돌리고, 패들을 밀 때마다 음악과 화면이 바뀌는 32초 모션그래픽이에요. 재생 버튼으로 시작해 일시정지 버튼으로 끝나요.</p><p class="note">실제 브랜드와 관계없는 비공식 콘셉트 광고예요. 음악은 AI로 생성했어요.</p></div>
-<dl class="facts"><div><dt>규격</dt><dd>32초 9장면, 1920×1080</dd></div><div><dt>제가 한 일</dt><dd>콘셉트·콘티, 3D 모델링·카메라, 2D 모션그래픽 합성, 사운드 믹스, 전 프레임 검수</dd></div><div><dt>AI가 한 일</dt><dd>음악 생성</dd></div><div><dt>도구</dt><dd>Blender 5.1, HTML·SVG, Python, ffmpeg, ACE-Step 1.5</dd></div></dl></div></article>
+<section class="case-hero"><video class="loop" muted loop playsinline preload="none" poster="../../media/home/button.webp" data-src="../../media/home/button.mp4" width="1600" height="900" aria-label="버튼 하나에, 세상이 바뀐다 장면"></video><div class="wrap case-title"><h1>버튼 하나에, 세상이 바뀐다</h1><p class="meta">Nothing Headphone (1) Pro<span>3D 모션 32초</span></p><p class="buttons"><a class="play" data-film href="../../media/headphone/nothing-headphone-ad-v1-1080p.mp4" data-title="본편" data-note="32초 9장면, 소리 있음"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>영상 재생</span></a></p></div></section>
+<section class="wrap about">
+<div><p class="lead">롤러를 누르고, 길게 누르고, 돌리고, 패들을 밀 때마다 음악과 화면이 바뀌는 32초 모션그래픽이에요. 재생 버튼으로 시작해 일시정지 버튼으로 끝나요.</p><p class="note">실제 브랜드와 관계없는 비공식 콘셉트 광고예요. 음악은 AI로 생성했어요.</p></div>
+<dl class="facts"><div><dt>규격</dt><dd>32초 9장면, 1920×1080</dd></div><div><dt>제가 한 일</dt><dd>콘셉트·콘티, 3D 모델링·카메라, 2D 모션그래픽 합성, 사운드 믹스, 전 프레임 검수</dd></div><div><dt>AI가 한 일</dt><dd>음악 생성</dd></div><div><dt>도구</dt><dd>Blender 5.1, HTML·SVG, Python, ffmpeg, ACE-Step 1.5</dd></div></dl>
+<ul class="figures"><li><b>32초</b>768프레임</li><li><b>9장면</b>모두 실제 조작에서 시작</li><li><b>16대역</b>소리를 따라가는 이퀄라이저</li></ul>
+</section>
+<section class="reelstrip"><div class="stage"><h2 class="wrap">장면</h2><div class="track"><figure style="--r:1.778"><a data-zoom href="../../media/headphone/film-volume.webp"><img src="../../media/headphone/film-volume.webp" alt="롤러 돌리기, 음량" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>롤러 돌리기, 음량</figcaption></figure>
+<figure style="--r:1.778"><a data-zoom href="../../media/headphone/film-track02.webp"><img src="../../media/headphone/film-track02.webp" alt="패들 밀기, 다음 곡" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>패들 밀기, 다음 곡</figcaption></figure>
+<figure style="--r:1.778"><a data-zoom href="../../media/headphone/film-flat.webp"><img src="../../media/headphone/film-flat.webp" alt="Flat 스위치, 분해도" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>Flat 스위치, 분해도</figcaption></figure>
+<figure style="--r:1.778"><a data-zoom href="../../media/headphone/film-endcard.webp"><img src="../../media/headphone/film-endcard.webp" alt="엔드카드" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>엔드카드</figcaption></figure>
+<figure style="--r:1.778"><a data-zoom href="../../media/headphone/F1.webp"><img src="../../media/headphone/F1.webp" alt="스타일 프레임, 소음" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>스타일 프레임, 소음</figcaption></figure>
+<figure style="--r:1.778"><a data-zoom href="../../media/headphone/F3.webp"><img src="../../media/headphone/F3.webp" alt="스타일 프레임, 롤러 접사" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>스타일 프레임, 롤러 접사</figcaption></figure></div></div></section>
 <section class="wrap block"><h2>만든 과정</h2><section class="row"><h3>출발점</h3><div><p>먼저 만든 AI 영상 7편은 느리고, 장소만 바뀌고, 제품과 변화가 이어지지 않았어요. 그래서 사람 대신 제품의 실제 조작을 주인공으로 다시 설계했어요.</p><p><a class="more" href="../../work/headphone-ai-film/index.html">먼저 만든 AI 영상 보기</a></p></div></section>
-<section class="row"><h3>콘셉트</h3><div><p>공식 매뉴얼에 있는 조작 다섯 가지(누르기, 길게 누르기, 돌리기, 패들, Flat 스위치)를 장면 전환의 방아쇠로 썼어요. 컷은 120BPM 음악의 마디에 맞췄어요.</p><div class="shots"><figure style="--r:1.891"><a data-zoom href="../../media/headphone/BOARD-v1.webp"><img src="../../media/headphone/BOARD-v1.webp" alt="장면표와 스타일 프레임 6장" width="1600" height="846" loading=lazy decoding="async"></a><figcaption>장면표와 스타일 프레임 6장</figcaption></figure></div></div></section>
-<section class="row"><h3>3D 제품</h3><div><p>공식 사진 대신 Blender로 제품을 모델링해서 분해도, 360도 회전, 접사를 자유롭게 찍었어요.</p><div class="shots"><figure style="--r:1.778"><a data-zoom href="../../media/headphone/r5_explode.webp"><img src="../../media/headphone/r5_explode.webp" alt="Blender 분해도 렌더" width="1600" height="900" loading=lazy decoding="async"></a><figcaption>Blender 분해도 렌더</figcaption></figure></div></div></section>
-<section class="row"><h3>장면</h3><div><p>롤러를 길게 누르면 소음 단어들이 디스크로 빨려 들어가요. 조작 하나가 장면 하나를 바꿔요.</p><div class="shots"><figure style="--r:1.778"><a data-zoom href="../../media/headphone/film-anc.webp"><img src="../../media/headphone/film-anc.webp" alt="롤러 길게 누르기, 소음 차단" width="1600" height="900" loading=lazy decoding="async"></a><figcaption>롤러 길게 누르기, 소음 차단</figcaption></figure></div></div></section>
+<section class="row"><h3>콘셉트</h3><div><p>공식 매뉴얼에 있는 조작 다섯 가지(누르기, 길게 누르기, 돌리기, 패들, Flat 스위치)를 장면 전환의 방아쇠로 썼어요. 컷은 120BPM 음악의 마디에 맞췄어요.</p><div class="shots"><figure style="--r:1.891"><a data-zoom href="../../media/headphone/BOARD-v1.webp"><img src="../../media/headphone/BOARD-v1.webp" alt="장면표와 스타일 프레임 6장" width="1600" height="846" loading="lazy" decoding="async"></a><figcaption>장면표와 스타일 프레임 6장</figcaption></figure></div></div></section>
+<section class="row"><h3>3D 제품</h3><div><p>공식 사진 대신 Blender로 제품을 모델링해서 분해도, 360도 회전, 접사를 자유롭게 찍었어요.</p><div class="shots"><figure style="--r:1.778"><a data-zoom href="../../media/headphone/r5_explode.webp"><img src="../../media/headphone/r5_explode.webp" alt="Blender 분해도 렌더" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>Blender 분해도 렌더</figcaption></figure></div></div></section>
+<section class="row"><h3>장면</h3><div><p>롤러를 길게 누르면 소음 단어들이 디스크로 빨려 들어가요. 조작 하나가 장면 하나를 바꿔요.</p><div class="shots"><figure style="--r:1.778"><a data-zoom href="../../media/headphone/film-anc.webp"><img src="../../media/headphone/film-anc.webp" alt="롤러 길게 누르기, 소음 차단" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>롤러 길게 누르기, 소음 차단</figcaption></figure></div></div></section>
 <section class="row"><h3>사운드</h3><div><p>화면 속 이퀄라이저는 실제 믹스의 16개 대역을 따라 움직여요. 효과음은 전부 합성했고, 음악은 생성한 곡을 박자에 맞춰 다시 배치했어요.</p></div></section></section>
-<section class="wrap block"><h2>장면</h2><div class="stills" style="--n:3"><figure style="--r:1.778"><a data-zoom href="../../media/headphone/film-volume.webp"><img src="../../media/headphone/film-volume.webp" alt="롤러 돌리기, 음량" width="1600" height="900" loading=lazy decoding="async"></a><figcaption>롤러 돌리기, 음량</figcaption></figure>
-<figure style="--r:1.778"><a data-zoom href="../../media/headphone/film-track02.webp"><img src="../../media/headphone/film-track02.webp" alt="패들 밀기, 다음 곡" width="1600" height="900" loading=lazy decoding="async"></a><figcaption>패들 밀기, 다음 곡</figcaption></figure>
-<figure style="--r:1.778"><a data-zoom href="../../media/headphone/film-flat.webp"><img src="../../media/headphone/film-flat.webp" alt="Flat 스위치, 분해도" width="1600" height="900" loading=lazy decoding="async"></a><figcaption>Flat 스위치, 분해도</figcaption></figure>
-<figure style="--r:1.778"><a data-zoom href="../../media/headphone/film-endcard.webp"><img src="../../media/headphone/film-endcard.webp" alt="엔드카드" width="1600" height="900" loading=lazy decoding="async"></a><figcaption>엔드카드</figcaption></figure>
-<figure style="--r:1.778"><a data-zoom href="../../media/headphone/F1.webp"><img src="../../media/headphone/F1.webp" alt="스타일 프레임, 소음" width="1600" height="900" loading=lazy decoding="async"></a><figcaption>스타일 프레임, 소음</figcaption></figure>
-<figure style="--r:1.778"><a data-zoom href="../../media/headphone/F3.webp"><img src="../../media/headphone/F3.webp" alt="스타일 프레임, 롤러 접사" width="1600" height="900" loading=lazy decoding="async"></a><figcaption>스타일 프레임, 롤러 접사</figcaption></figure></div></section>
-<nav class="wrap pager" aria-label="다른 작품"><a href="../../work/perfume-ai-film/index.html"><img src="../../media/perfume-film/v5-spray-frame.webp" alt="" width="1600" height="907" loading=lazy decoding="async"><span>이전 작품</span><b>붉게 펼쳐지다 (AI 영상)</b><small>Carolina Herrera La Bomba Intensa</small></a><a href="../../work/perfume-red-unfold/index.html"><img src="../../media/perfume-motion/style-s2.webp" alt="" width="1600" height="900" loading=lazy decoding="async"><span>다음 작품</span><b>붉게 펼쳐지다 (모션그래픽)</b><small>Carolina Herrera La Bomba Intensa</small></a></nav>
+<a class="next" href="../../work/perfume-red-unfold/index.html" style="--tone:#35041a"><video class="loop" muted loop playsinline preload="none" poster="../../media/home/unfold.webp" data-src="../../media/home/unfold.mp4" width="1600" height="900" aria-label="" aria-hidden="true"></video>
+<span class="wrap"><small>다음 작품</small><b>붉게 펼쳐지다 (모션그래픽)</b><small>Carolina Herrera La Bomba Intensa</small></span></a>
 </main>
+<dialog class="index" id="index" aria-label="전체 작품"><ul><li><a href="../../work/kbeauty-serum-tv/index.html"><img src="../../media/thumb/kbeauty-serum-cover-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><b>한 방울, 두 가지 광채</b><span>시그닉 · 닥터지 세럼</span></a></li><li><a href="../../work/headphone-ai-film/index.html"><img src="../../media/thumb/headphone-film-v7-roof-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><b>OWN YOUR TEMPO</b><span>Nothing Headphone (1) Pro</span></a></li><li><a href="../../work/perfume-ai-film/index.html"><img src="../../media/thumb/perfume-film-v5-spray-frame-640.webp" alt="" width="640" height="363" loading="lazy" decoding="async"><b>붉게 펼쳐지다 (AI 영상)</b><span>Carolina Herrera La Bomba Intensa</span></a></li><li><a href="../../work/headphone-button-world/index.html"><img src="../../media/thumb/headphone-film-poster-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><b>버튼 하나에, 세상이 바뀐다</b><span>Nothing Headphone (1) Pro</span></a></li><li><a href="../../work/perfume-red-unfold/index.html"><img src="../../media/thumb/perfume-motion-style-s2-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><b>붉게 펼쳐지다 (모션그래픽)</b><span>Carolina Herrera La Bomba Intensa</span></a></li><li><a href="../../work/ttalkak-lime-soda/index.html"><img src="../../media/thumb/drink-poster-wide-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><b>딸깍, 여름이 터진다</b><span>딸깍 라임 소다 (가상 브랜드)</span></a></li><li><a href="../../work/hamster-payday/index.html"><img src="../../media/thumb/app-poster-wide-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><b>이번 달 내 월급, 햄스터는 알고 있다</b><span>월급햄스터 앱</span></a></li><li><a href="../../work/yunseul-50/index.html"><img src="../../media/thumb/yunseul-50-poster-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><b>빛이 물에 닿는 순간</b><span>윤슬 50 시네마 렌즈 (가상 브랜드)</span></a></li></ul><button type="button" class="close">닫기</button></dialog>
 </body>
 </html>
