@@ -43,12 +43,17 @@
       R = n < 2 ? 0 : cw * 1.15 / (2 * Math.sin(step * Math.PI / 360));
       ring.style.transform = 'translateZ(' + (-R) + 'px) rotateX(-8deg)';
     }
+    // 회전목마를 채우려고 같은 작품 카드를 두 번 넣은 경우가 있어, 번호는 서로 다른 작품 수로 센다
+    var keyOf = function (c) { return c.getAttribute('data-go') || c.getAttribute('href'); };
     function setCap(c, idx) {
       if (!cap || c === front) return;
       var first = front === null; front = c;
+      var keys = [];
+      vis.forEach(function (v) { var k = keyOf(v); if (keys.indexOf(k) < 0) keys.push(k); });
+      var u = keys.length, ui = keys.indexOf(keyOf(c)) + 1;
       var put = function () {
         cap.innerHTML = '';
-        var a = D.createElement('span'); a.className = 'no sy'; a.textContent = (idx + 1 < 10 ? '0' : '') + (idx + 1) + ' / ' + (n < 10 ? '0' : '') + n;
+        var a = D.createElement('span'); a.className = 'no sy'; a.textContent = (ui < 10 ? '0' : '') + ui + ' / ' + (u < 10 ? '0' : '') + u;
         var b = D.createElement('b'); b.textContent = c.getAttribute('data-t');
         var i = D.createElement('i'); i.textContent = c.getAttribute('data-b') || '';
         cap.appendChild(a); cap.appendChild(b); cap.appendChild(i); cap.classList.remove('sw');
@@ -118,11 +123,11 @@
       vis = list; n = list.length; pos = 0; vel = 0; front = null;
       all.forEach(function (c) {
         var show = list.indexOf(c) >= 0;
-        if (show && c.hidden && animate) { c.hidden = false; c.style.opacity = 0; c.style.transform = 'translate(-50%,-50%) scale(.5)'; void c.offsetWidth; }
+        if (show && c.hidden && animate && live) { c.hidden = false; c.style.opacity = 0; c.style.transform = 'translate(-50%,-50%) scale(.5)'; void c.offsetWidth; }
         c.hidden = !show;
       });
       if (animate) { all.forEach(function (c) { c.classList.add('re'); }); clearTimeout(reTimer); reTimer = setTimeout(function () { all.forEach(function (c) { c.classList.remove('re'); }); }, 900); }
-      layout(); render();
+      if (live) { layout(); render(); }   // 움직임 줄이기(정적 목록)에서는 3D 배치를 적용하지 않는다
     };
     this.step = nudge; this.stage = stage;
     if (live) { layout(); render(); requestAnimationFrame(tick); }
