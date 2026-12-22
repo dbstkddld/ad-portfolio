@@ -1,0 +1,78 @@
+:root{--desk:#0c2a23;--paper:#f1e6cd;--dim:#c9d3bf;--red:#c63d28;--ink:#1b1715}
+*{box-sizing:border-box;margin:0}
+html{background:var(--desk);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--desk);color:var(--paper);font:400 17.5px/1.85 "Gowun Batang","Nanum Myeongjo",serif;word-break:keep-all;overflow-x:hidden}
+h1,h2{font-family:"Yeon Sung","Gowun Batang",serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(58px,10vw,172px)}
+h2{font-size:clamp(38px,4.1vw,66px)}
+p+p{margin-top:.7em}
+.how{color:var(--dim);font-size:15.5px}
+button{font:400 20px/1 "Yeon Sung","Gowun Batang",serif;min-height:48px;padding:0 22px 2px;border:0;border-radius:3px;background:var(--red);color:#fff6e4;cursor:pointer;box-shadow:0 2px 0 #7a1a14,0 8px 16px rgba(0,0,0,.35);transition:transform .16s,box-shadow .16s}
+button:hover{transform:translateY(-2px);box-shadow:0 4px 0 #7a1a14,0 12px 20px rgba(0,0,0,.4)}
+button:active{transform:translateY(2px);box-shadow:0 0 0 #7a1a14,0 3px 8px rgba(0,0,0,.4)}
+button:focus-visible{outline:3px solid #e8b545;outline-offset:3px}
+footer{margin-top:1.6em;font-size:13.5px;line-height:1.7;color:var(--dim)}
+#gl{display:none}
+/* plain reading order: no script or no WebGL */
+main{max-width:860px;margin:auto;padding:8vh 24px}
+.story{margin-bottom:14vh}.story h1,.story h2{margin-bottom:.45em}.story img{display:none;width:100%;height:auto;margin-top:26px;border-radius:4px}
+.story button,#nav{display:none}
+.flat .story img{display:block}.flat .how{display:none}
+/* 3D stage */
+.live main{max-width:none;padding:0;margin:0}
+.live #gl{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y;opacity:0;transition:opacity .9s}
+.live.ready #gl{opacity:1}
+.live #spacer{height:1120svh}
+.live .story{position:fixed;z-index:2;margin:0;width:min(29vw,430px);left:clamp(28px,4.6vw,84px);top:50%;transform:translateY(-50%);pointer-events:none;visibility:hidden;transition:visibility 0s .5s}
+.live .story.right{left:auto;right:clamp(28px,4.6vw,84px)}
+.live .story.on{visibility:visible;transition-delay:0s}
+.live .story.cover{width:min(40vw,600px)}
+.live .story.cover p{max-width:24em}
+.live .story.end{width:min(34vw,470px)}
+.live .story button{display:inline-flex;align-items:center;margin-top:24px}
+.live .story.on button{pointer-events:auto}
+.live .story p{transition:clip-path .7s cubic-bezier(.3,.6,.2,1),opacity .4s;clip-path:inset(-10% 100% -10% 0);opacity:0;text-shadow:0 1px 10px rgba(6,24,20,.6)}
+.live .story.on p{clip-path:inset(-10% -4% -10% 0);opacity:1;transition-duration:1.25s,.5s;transition-delay:.42s}
+.live .story.on p+p{transition-delay:.72s}
+.live .story button,.live .story footer{opacity:0;transition:opacity .35s,transform .16s,box-shadow .16s}
+.live .story.on button,.live .story.on footer{opacity:1;transition-delay:.95s,0s,0s}
+/* titles stand up like pop-up letters */
+.live h1,.live h2{perspective:700px;margin-bottom:.42em}
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-block;transform-origin:50% 88%;transform:rotateX(-96deg);opacity:0;transition:transform .38s cubic-bezier(.5,0,.8,.4),opacity .1s .28s;transition-delay:calc(var(--n)*12ms);text-shadow:0 .04em 0 #b9ab8a,0 .1em .16em rgba(0,0,0,.45)}
+.on .c{transform:none;opacity:1;transition:transform .95s cubic-bezier(.2,1.9,.42,1),opacity .08s;transition-delay:calc(180ms + var(--n)*48ms)}
+/* the tiger's line */
+.live .story.roar{left:0;right:0;top:0;bottom:0;width:auto;transform:none}
+.live .roar .body{position:absolute;left:clamp(28px,4.6vw,84px);bottom:clamp(36px,9vh,96px);width:min(25vw,360px)}
+.live .roar .say{position:absolute;inset:0;margin:0;font-size:clamp(90px,12.2vw,214px);line-height:.92;color:#fff1d2}
+.live .roar .say>span{position:absolute;white-space:nowrap}
+.live .roar .a{left:3.6vw;top:7vh}
+.live .roar .b{right:3.4vw;top:7vh}
+.live .roar .a .w,.live .roar .b .w{display:block}
+.live .roar .b{text-align:right}
+.live .roar .b .w:last-child{margin-top:.02em}
+.live .roar .c{transform:none;transition:none;opacity:0;transform-origin:50% 60%;text-shadow:0 .03em 0 #c63d28,0 .055em 0 #8f2418,0 .13em .2em rgba(0,0,0,.5)}
+.live #nav{display:flex;align-items:center;gap:2px;background:var(--paper);color:#5a3a1c;border-radius:3px;box-shadow:0 2px 0 #a89066,0 8px 16px rgba(0,0,0,.35);position:fixed;z-index:4;right:clamp(20px,3vw,44px);bottom:clamp(18px,3.4vh,34px);font:400 19px/1 "Yeon Sung","Gowun Batang",serif}
+#nav button{background:none;color:var(--ink);box-shadow:none;padding:0 18px 2px;font-size:19px}#nav button:hover{transform:none;color:#a82a1c}
+#nav button:disabled{opacity:.35;cursor:default;transform:none}
+#where{min-width:5.2em;text-align:center}
+@media (max-width:1000px),(max-aspect-ratio:1/1){
+  body{font-size:16.5px;line-height:1.72}
+  h2{font-size:clamp(33px,7.4vw,52px)}
+  .live h1,.live h2{margin-bottom:.3em}
+  .live .story,.live .story.right,.live .story.cover,.live .story.end{left:24px;right:24px;width:auto;max-width:600px;margin:0 auto;top:auto;bottom:92px;transform:none;max-height:44svh}
+  .live .story p+p{margin-top:.45em}
+  .live .story button{margin-top:14px}
+  .live .story.cover{text-align:left}
+  .live .story.roar{left:0;right:0;top:0;bottom:0;max-width:none;max-height:none}
+  .live .roar .body{left:24px;right:24px;bottom:92px;width:auto;max-width:600px;margin:0 auto}
+  .live .roar .say{font-size:min(20.5vw,150px)}
+  .live .roar .a{left:0;right:0;text-align:center;top:3svh}
+  .live .roar .b{left:0;right:0;text-align:center;top:calc(50svh)}
+  .live .roar .say .w{display:inline-block!important;margin:0 .06em!important}
+  .live #nav{left:24px;right:24px;bottom:20px;justify-content:space-between}
+  .live #spacer{height:980svh}
+}
+@media (max-width:480px){h1{font-size:19.5vw}.live .story.cover h1{margin-bottom:.22em}footer{margin-top:1em;font-size:13px;line-height:1.55}}
+@media (max-width:1000px) and (max-height:720px){body{font-size:15.5px;line-height:1.6}.live .story p+p{margin-top:.3em}.how{display:none}}
+@media (prefers-reduced-motion:reduce){.live .story p,.c,.live .story button,.live .story footer,button{transition:none!important}.live .story:not(.on){display:none}}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>획획 글자공방</title>
+<meta name="description" content="한글 자모가 배우로 나오는 키네틱 타이포그래피 사이트. 두꺼운 도형 자모가 걷고 구르고 접히며 비, 벼, 별, 불, 물, 문, 곰, 공으로 변신하고, 장면마다 오방색 단색 배경이 통째로 바뀐다.">
+<link rel="canonical" href="https://nadolab.com.de/play/hangul/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nadolab.com.de/play/hangul/"><meta property="og:title" content="획획 글자공방"><meta property="og:description" content="한글 자모가 배우로 나오는 키네틱 타이포그래피 사이트. 두꺼운 도형 자모가 걷고 구르고 접히며 비, 벼, 별, 불, 물, 문, 곰, 공으로 변신하고, 장면마다 오방색 단색 배경이 통째로 바뀐다."><meta property="og:image" content="https://nadolab.com.de/play/hangul/cover.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header><a class="brand" href="#hero">획획<span>글자공방</span></a><button id="snd" type="button" aria-pressed="false">소리 켜기</button></header>
+<nav class="chain" aria-label="낱말 변신 순서"><a href="#bi">비</a><a href="#byeo">벼</a><a href="#byeol">별</a><a href="#bul">불</a><a href="#mul">물</a><a href="#mun">문</a><a href="#gom">곰</a><a href="#gong">공</a></nav>
+<main>
+<section class="beat" id="hero" data-step="hero" style="--len:130;background:#14130F;color:#F6F7F2">
+  <div class="cap floor a-grow"><h1>획획, 글자에 연기를 시키는 공방</h1><p>자모를 눌러 보세요. 끌어당기면 버티다가 제자리로 튕겨 돌아갑니다.</p></div>
+</section>
+<section class="beat" id="bi" data-step="bi" style="--len:95;background:#1F45E8;color:#F6F7F2">
+  <div class="cap side a-fall"><h2>비가 내립니다</h2><p>ㅂ은 그릇처럼 빗물을 받고, ㅣ는 굵은 빗줄기가 되어 떨어집니다.</p></div>
+</section>
+<section class="beat" id="byeo" data-step="byeo" style="--len:95;background:#009A5E;color:#F6F7F2">
+  <div class="cap side a-grow"><h2>획 두 개로 벼가 자랍니다</h2><p>ㅣ 옆에 짧은 획 두 개를 붙이면 ㅕ. 비가 온 자리에서 벼가 올라옵니다.</p></div>
+</section>
+<section class="beat" id="byeol" data-step="byeol" style="--len:95;background:#14130F;color:#F6F7F2">
+  <div class="cap side a-pop"><h2>받침 하나로 밤이 됩니다</h2><p>벼 아래에 ㄹ을 받치면 별. 획이 가늘어졌다 돌아오면서 반짝입니다.</p></div>
+</section>
+<section class="beat" id="bul" data-step="bul" style="--len:95;background:#F0341B;color:#F6F7F2">
+  <div class="cap side a-flick"><h2>모음을 바꾸면 불이 붙습니다</h2><p>ㅕ를 ㅜ로 바꿨을 뿐인데 별이 불이 됐습니다. 획 끝이 전부 불길을 탑니다.</p></div>
+</section>
+<section class="beat" id="mul" data-step="mul" style="--len:95;background:#8ACBFF;color:#14130F">
+  <div class="cap side a-wave"><h2>획 하나가 올라가 불이 꺼집니다</h2><p>ㅂ의 가운데 획이 꼭대기까지 올라가 ㅁ이 되면 물. 잠긴 부분은 색이 뒤집힙니다.</p></div>
+</section>
+<section class="beat" id="mun" data-step="mun" style="--len:95;background:#FFC60A;color:#14130F">
+  <div class="cap side a-door"><h2>ㄹ이 펴져 문이 됩니다</h2><p>구불구불하던 받침이 ㄴ으로 펴지면 문. ㅁ 안쪽의 문짝을 열고 누가 지나갑니다.</p></div>
+</section>
+<section class="beat" id="gom" data-step="gom" style="--len:95;background:#F6F7F2;color:#14130F">
+  <div class="cap side a-flip"><h2>문을 뒤집으면 곰입니다</h2><p>반 바퀴 돌렸을 뿐, 획은 하나도 고치지 않았습니다. 그래도 곰으로 읽힙니다.</p></div>
+</section>
+<section class="beat" id="gong" data-step="gong" style="--len:95;background:#FF9DBE;color:#14130F">
+  <div class="cap side a-bounce"><h2>ㅁ이 둥글어져 공이 됩니다</h2><p>모서리 네 개를 풀면 ㅇ. 이제 바닥에 닿을 때마다 위에 얹힌 글자를 튕겨 올립니다.</p></div>
+</section>
+<section class="beat" id="degul" data-step="degul" style="--len:110;background:#1F45E8;color:#14130F">
+  <div class="cap low a-roll"><h2>데굴데굴</h2><p>둥근 것이 구르는 모양. 글자가 한 바퀴를 돌면 바닥도 꼭 그 둘레만큼 지나갑니다.</p></div>
+</section>
+<section class="beat" id="heundeul" data-step="heundeul" style="--len:110;background:#F6F7F2;color:#14130F">
+  <div class="cap low a-swing"><h2>흔들흔들</h2><p>매달린 것이 오가는 모양. 줄이 길수록 느리게 흔들립니다. 옆으로 휙 스쳐서 밀어 보세요.</p></div>
+</section>
+<section class="beat" id="kung" data-step="kung" style="--len:110;background:#14130F;color:#14130F">
+  <div class="cap low a-slam"><h2>쿵</h2><p>무거운 것이 떨어지는 소리. 받침 ㅇ이 울림을 맡습니다.</p></div>
+</section>
+<section class="beat" id="wareu" data-step="wareu" style="--len:120;background:#009A5E;color:#F6F7F2">
+  <div class="cap low a-crumble"><h2>와르르</h2><p>쌓인 것이 한꺼번에 무너지는 모양. 무너진 자모는 집어서 던질 수 있습니다.</p></div>
+</section>
+<section class="beat" id="g" data-step="g" style="--len:120;background:#1F45E8;color:#F6F7F2">
+  <div class="cap right a-stroke"><h2>혀뿌리가 목구멍을 막는 모양, ㄱ</h2><p>훈민정음 해례본은 닿소리를 소리 내는 자리의 모양에서 가져왔다고 적었습니다. ㄱ보다 소리가 더 세게 나는 글자에는 획을 하나 더해 ㅋ을 만들었습니다.</p></div>
+</section>
+<section class="beat" id="n" data-step="n" style="--len:120;background:#F0341B;color:#F6F7F2">
+  <div class="cap right a-stroke"><h2>혀가 윗잇몸에 닿는 모양, ㄴ</h2><p>획을 더하면 ㄷ, 또 더하면 ㅌ. ㄹ도 혀의 모양을 본떴지만, 소리가 세져서 획을 더한 글자는 아니라고 따로 적혀 있습니다.</p></div>
+</section>
+<section class="beat" id="m" data-step="m" style="--len:120;background:#FFC60A;color:#14130F">
+  <div class="cap right a-stroke"><h2>다문 입의 모양, ㅁ</h2><p>위로 두 획이 솟으면 ㅂ, 네 귀퉁이가 옆으로 뻗으면 ㅍ. 셋 다 입술에서 나는 소리입니다.</p></div>
+</section>
+<section class="beat" id="s" data-step="s" style="--len:120;background:#F6F7F2;color:#14130F">
+  <div class="cap right a-stroke"><h2>이의 모양, ㅅ</h2><p>머리에 획을 얹으면 ㅈ, 하나 더 얹으면 ㅊ. 뾰족한 이에서 나온 글자들입니다.</p></div>
+</section>
+<section class="beat" id="o" data-step="o" style="--len:130;background:#14130F;color:#F6F7F2">
+  <div class="cap right a-stroke"><h2>목구멍의 모양, ㅇ</h2><p>획을 더하면 지금은 쓰지 않는 ㆆ(여린히읗), 또 더하면 ㅎ. 해례본은 다섯 소리를 오행에 하나씩 짝지었습니다. 지나온 배경의 파랑, 빨강, 노랑, 하양, 검정이 그 순서입니다.</p></div>
+</section>
+<section class="beat" id="cheon" data-step="cheon" style="--len:110;background:#8ACBFF;color:#14130F">
+  <div class="cap low a-rise"><h2>하늘은 둥글고, 땅은 평평하고, 사람은 섭니다</h2><p>홀소리는 ㆍ, ㅡ, ㅣ 세 글자에서 시작합니다. 둥근 하늘, 평평한 땅, 서 있는 사람의 모양입니다.</p></div>
+</section>
+<section class="beat" id="chochul" data-step="chochul" style="--len:110;background:#FF9DBE;color:#14130F">
+  <div class="cap low a-rise"><h2>점 하나를 어디에 두느냐</h2><p>땅 위에 두면 ㅗ, 사람 바깥쪽에 두면 ㅏ, 땅 아래에 두면 ㅜ, 사람 안쪽에 두면 ㅓ. 둥근 점은 나중에 짧은 획이 됐습니다.</p></div>
+</section>
+<section class="beat" id="jaechul" data-step="jaechul" style="--len:110;background:#009A5E;color:#F6F7F2">
+  <div class="cap low a-rise"><h2>점이 둘이면 ㅛ, ㅑ, ㅠ, ㅕ</h2><p>같은 자리에 점을 하나씩 더 찍었습니다. 해례본은 이 점 하나가 ㅣ에서 온 것이라고 설명합니다.</p></div>
+</section>
+<section class="beat" id="play" data-step="play" style="--len:170;background:#F6F7F2;color:#14130F">
+  <div class="cap play a-pop">
+    <h2>이제 당신이 시킬 차례입니다</h2>
+    <form id="form" autocomplete="off">
+      <label for="txt">글자를 치면 자모로 풀렸다가 조립됩니다. 영문 자판으로 쳐도 알아듣고, 자모는 집어서 던질 수 있습니다.</label>
+      <div class="row"><input id="txt" type="text" maxlength="32" value="획획" placeholder="한글 입력" spellcheck="false" enterkeyhint="done"><button id="spill" type="button">쏟아 버리기</button></div>
+      <div class="row sug" role="group" aria-label="이런 글자는 어때요"><button type="button">꽃</button><button type="button">안녕</button><button type="button">꿈틀</button><button type="button">뷁</button><button type="button">쿵짝쿵짝</button></div>
+    </form>
+  </div>
+</section>
+<section class="beat" id="call" data-step="call" style="--len:150;background:#F0341B;color:#F6F7F2">
+  <div class="cap call a-rise">
+    <div><h2>커튼콜</h2><p>이름을 부르면 그 자모가 한 번 더 연기합니다.</p></div>
+    <div class="names"><button type="button" data-j="ㄱ" aria-label="기역 ㄱ">기역</button><button type="button" data-j="ㄴ" aria-label="니은 ㄴ">니은</button><button type="button" data-j="ㄷ" aria-label="디귿 ㄷ">디귿</button><button type="button" data-j="ㄹ" aria-label="리을 ㄹ">리을</button><button type="button" data-j="ㅁ" aria-label="미음 ㅁ">미음</button><button type="button" data-j="ㅂ" aria-label="비읍 ㅂ">비읍</button><button type="button" data-j="ㅅ" aria-label="시옷 ㅅ">시옷</button><button type="button" data-j="ㅇ" aria-label="이응 ㅇ">이응</button><button type="button" data-j="ㅈ" aria-label="지읒 ㅈ">지읒</button><button type="button" data-j="ㅊ" aria-label="치읓 ㅊ">치읓</button><button type="button" data-j="ㅋ" aria-label="키읔 ㅋ">키읔</button><button type="button" data-j="ㅌ" aria-label="티읕 ㅌ">티읕</button><button type="button" data-j="ㅍ" aria-label="피읖 ㅍ">피읖</button><button type="button" data-j="ㅎ" aria-label="히읗 ㅎ">히읗</button><button type="button" data-j="ㅏ" aria-label="아 ㅏ">아</button><button type="button" data-j="ㅑ" aria-label="야 ㅑ">야</button><button type="button" data-j="ㅓ" aria-label="어 ㅓ">어</button><button type="button" data-j="ㅕ" aria-label="여 ㅕ">여</button><button type="button" data-j="ㅗ" aria-label="오 ㅗ">오</button><button type="button" data-j="ㅛ" aria-label="요 ㅛ">요</button><button type="button" data-j="ㅜ" aria-label="우 ㅜ">우</button><button type="button" data-j="ㅠ" aria-label="유 ㅠ">유</button><button type="button" data-j="ㅡ" aria-label="으 ㅡ">으</button><button type="button" data-j="ㅣ" aria-label="이 ㅣ">이</button></div>
+    <footer>가상의 브랜드로 만든 데모 사이트입니다. 가획과 홀소리 설명은 훈민정음 해례본의 제자해를 따랐습니다.</footer>
+  </div>
+</section>
+</main>
+<script src="/play/lib/matter-0.20.0/matter.min.js"></script>
+<script src="jamo.js"></script><script src="stage.js"></script><script src="acts.js"></script><script src="scenes.js"></script><script src="main.js"></script>
+</body>
+</html>

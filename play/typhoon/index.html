@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>태풍의 일생</title>
+<meta name="description" content="스크롤로 태풍 하나의 발생부터 소멸까지 따라가는 인터랙티브 과학 사이트. 위성사진 같은 바다 위에서 수천 개의 바람 입자와 구름이 반시계 방향 소용돌이를 만들고, 기압계·풍속 깃·단면도가 함께 변한다. 포인터를 움직이면 그 자리가 저기압이 되어 바람이 휜다.">
+<link rel="canonical" href="https://nadolab.com.de/play/typhoon/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nadolab.com.de/play/typhoon/"><meta property="og:title" content="태풍의 일생"><meta property="og:description" content="스크롤로 태풍 하나의 발생부터 소멸까지 따라가는 인터랙티브 과학 사이트. 위성사진 같은 바다 위에서 수천 개의 바람 입자와 구름이 반시계 방향 소용돌이를 만들고, 기압계·풍속 깃·단면도가 함께 변한다. 포인터를 움직이면 그 자리가 저기압이 되어 바람이 휜다."><meta property="og:image" content="https://nadolab.com.de/play/typhoon/cover.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#176a92;--deep:#0a3b55;--paper:#d9eaf0;--hot:#ff6417;--white:#fff;--panel:300px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--sea);color-scheme:only light;-webkit-text-size-adjust:100%}
+body{background:var(--sea);color:var(--white);font:500 17px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+h1,h2,.big{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.02em}
+#gl,#map,#sec{position:fixed;left:0;width:100%;pointer-events:none}
+#gl,#map{top:0;height:100vh;height:100lvh}
+#sec{bottom:0;height:62svh;z-index:3}
+#map{z-index:1;overflow:visible}
+#plumb{position:fixed;left:0;top:0;width:2px;height:100px;background:var(--hot);transform-origin:0 0;z-index:2;opacity:0;pointer-events:none}
+#low{position:fixed;left:-32px;top:-32px;width:64px;height:64px;z-index:6;pointer-events:none;opacity:0;transition:opacity .4s}
+#low text{font:700 17px "IBM Plex Sans KR",sans-serif}
+header{position:fixed;z-index:7;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;font-size:16px;text-shadow:0 0 10px #0a3b55cc;transition:color .3s}
+header::before{content:'';position:absolute;z-index:-1;inset:0 0 -40px;background:linear-gradient(#0a3b5588,#0a3b5500);transition:opacity .3s}
+header.ink{color:var(--deep);text-shadow:none}header.ink::before{opacity:0}
+header a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;font-weight:700}
+header>a{padding-left:0}
+header nav a{opacity:.8;transition:opacity .2s}
+header nav a:hover,header nav a.on{opacity:1}
+header nav a.on{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:7px}
+a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+section{position:relative;padding:14svh 5vw}
+.t{max-width:33rem}
+.t p+p{margin-top:.8em}
+h1{font-size:clamp(84px,16vw,23.5svh);line-height:.93}
+h2{font-size:clamp(42px,5.6vw,92px);margin-bottom:.38em}
+h1 .l,h2 .l{display:block;white-space:nowrap}
+.c{display:inline-block;transform-origin:50% 92%;will-change:transform}
+.js .t{text-shadow:0 0 18px #0a3b55aa,0 0 4px #0a3b5566}
+#panel{display:none}
+.js #panel{position:fixed;z-index:4;left:0;bottom:0;width:var(--panel);height:25svh;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:0 0 38px 5vw;color:var(--deep);pointer-events:none}
+.g{display:flex;align-items:center;gap:14px}
+.g svg{width:58px;height:58px;flex:none;overflow:visible}
+.g b{display:block;font:400 33px/1 "Black Han Sans",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g b i{font:500 15px "IBM Plex Sans KR",sans-serif;margin-left:3px}
+.g span{display:block;font-size:14px;line-height:1.35;white-space:nowrap}
+#panel small{font-size:13px;line-height:1.35}
+.lab{display:none}
+.js .lab{display:block;position:fixed;left:0;bottom:0;z-index:5;color:var(--deep);font-weight:700;font-size:16px;line-height:1.3;white-space:nowrap;opacity:0;pointer-events:none}
+.lab em{display:block;font-style:normal;font-weight:500;font-size:14px}
+/* scenes are pinned layers when script runs; plain flow otherwise */
+.js.mo section{padding:0}
+.js.mo .t{position:fixed;z-index:4;visibility:hidden;left:5vw}
+.js.mo #s0{height:190svh}.js.mo #s1{height:180svh}.js.mo #s2{height:230svh}.js.mo #s3{height:210svh}.js.mo #s4{height:240svh}.js.mo #s5{height:290svh}.js.mo #s6{height:220svh}
+#s0 .t{max-width:none}
+.js.mo #s0 .t{top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6svh}
+#s0 .lead{max-width:31rem;margin-top:3svh}
+#s0 .tip{color:#fff;font-weight:700}
+.js.mo #s1 .t{top:17svh}
+.js.mo #s2 .t{top:13svh;width:33rem}
+.swap{position:relative;height:1.05em;font-size:clamp(56px,7.6vw,122px);white-space:nowrap;margin-bottom:.1em}
+.swap div{position:absolute;left:0;top:0}
+.swap .c{transition:transform .8s cubic-bezier(.2,1.5,.4,1),opacity .35s;transition-delay:calc(var(--i)*55ms)}
+.js .swap .b .c{transform:translateX(-90vw) skewX(-50deg);opacity:0}
+.js .swap.on .a .c{transform:translate(95vw,-14vh) skewX(-58deg) rotate(24deg);opacity:0;transition:transform .7s cubic-bezier(.6,-.25,.9,.5),opacity .3s .45s;transition-delay:calc(var(--i)*45ms)}
+.js .swap.on .b .c{transform:skewX(-9deg);opacity:1;transition-delay:calc(var(--i)*90ms + 330ms)}
+.b{color:var(--white)}
+.live{font-size:clamp(28px,2.9vw,46px);margin-bottom:.6em}
+.live.on{color:#fff}
+.live u{text-decoration:none;display:inline-block;min-width:1.2em;font-variant-numeric:tabular-nums}
+.live.on u{background:var(--hot);color:#2a0d00;padding:.02em .16em 0;min-width:0}
+.js.mo #s3 .t{left:0;right:0;margin:auto;text-align:center;width:min(27rem,68vw);top:37.5svh;translate:0 -50%}
+#s3 h2{font-size:clamp(44px,5.4vw,88px)}
+.js.mo #s4 .t{top:11svh;max-width:42rem}
+#s4 h2{font-size:clamp(38px,4.3vw,68px);margin-bottom:.3em}
+#s4 p{max-width:31rem}
+.js.mo #s5 .t{top:16svh;max-width:27rem}
+.js.mo #s6 .t{top:16svh}
+#map path,#map ellipse{fill:none}
+#map .iso{stroke:#fff;stroke-width:1.5;opacity:.75}
+#map .grid path{stroke:#fff;stroke-width:1;opacity:.28}
+#map .tr0{stroke:#fff;stroke-width:3;stroke-dasharray:2 11;stroke-linecap:round}
+#map .tr1{stroke:var(--hot);stroke-width:7;stroke-linecap:round}
+#map text{fill:#fff;font:700 16px "IBM Plex Sans KR",sans-serif}
+#map .H{font:400 58px "Black Han Sans",sans-serif}
+footer{opacity:.995;position:relative;z-index:8;background:var(--paper);color:var(--deep);padding:7svh 5vw 6svh;display:flex;flex-wrap:wrap;gap:18px 6vw;justify-content:space-between;align-items:end}
+footer p{max-width:36rem;font-size:15px}
+footer .big{font-size:clamp(34px,4.4vw,66px)}
+footer a{display:inline-flex;min-height:44px;align-items:center;font-weight:700;text-underline-offset:5px}
+.re section{min-height:100svh;overflow-x:clip}.re .c{transform:none!important;opacity:1!important;transition:none!important}.re .swap .a{display:none}.re .t{position:relative;z-index:4}.re section:not(#s0) .t{background:#176a92e6;padding:28px;margin-left:-28px}
+.re #panel,.re #sec,.re .lab,.re #map,.re #plumb,.re #low{display:none!important}
+@media(max-width:820px){
+ body{font-size:16px;line-height:1.62}
+ header nav{display:none}
+ .js.mo .t{right:5vw}
+ .re #s0 .lead{margin-top:36svh}
+ h1{font-size:min(30vw,19svh)}
+ .js.mo #s0 .t{justify-content:space-between;padding:76px 0 4svh}
+ h2{font-size:min(12.4vw,84px)}
+ .js.mo #s1 .t,.js.mo #s5 .t,.js.mo #s6 .t{top:72px}
+ .js.mo #s2 .t{top:72px;width:auto}
+ .js.mo #s3 .t{width:66vw;top:38svh;left:0;right:0}
+ .js.mo #s3 p:nth-of-type(2){display:none}
+ #s3 h2{font-size:min(11vw,72px)}
+ .js.mo #s4 .t{top:68px}#s4 h2{font-size:min(10.4vw,66px)}
+ .swap{font-size:min(16vw,110px)}
+ .js #panel{width:100%;height:auto;min-height:0;flex-direction:row;justify-content:space-between;align-items:start;bottom:auto;top:0;padding:10px 5vw 0}
+ .g svg{width:44px;height:44px}.g{gap:9px}.g b{font-size:24px}.g span{font-size:13px}
+ #panel small{display:none}
+ .lab.x{display:none!important}.lab{font-size:15px}.lab em{display:none}
+ #map .H{font-size:44px}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg id="map" aria-hidden="true" style="opacity:0"><g class="grid"></g><g class="hi"></g><path class="tr0"/><path class="tr1"/><g class="tx"></g></svg>
+<div id="plumb"></div>
+<canvas id="sec" aria-hidden="true"></canvas>
+<svg id="low" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="32" cy="32" r="17" fill="#ff6417"/><text x="32" y="38" text-anchor="middle" fill="#2a0d00">저</text></svg>
+<header><a href="#s0">태풍의 일생</a><nav aria-label="단계"><a href="#s1">발생</a><a href="#s2">태풍이 되다</a><a href="#s3">눈</a><a href="#s4">최성기</a><a href="#s5">북상</a><a href="#s6">소멸</a></nav></header>
+<main>
+<section id="s0"><div class="t"><h1 aria-label="바람이 눈을 뜬다"><span class="l">바람이</span><span class="l">눈을</span><span class="l">뜬다</span></h1>
+<div class="lead"><p>따뜻한 바다 위의 구름 몇 덩이가 며칠 만에 지름 수백 킬로미터의 소용돌이가 됩니다. 스크롤하면 바람을 되감아 태풍의 첫날부터 따라갑니다.</p><p class="tip">포인터나 손가락을 대면 그 자리가 저기압이 되어 바람이 휩니다.</p></div></div></section>
+<section id="s1"><div class="t"><h2 aria-label="바다가 데워지면 구름이 모인다"><span class="l">바다가</span><span class="l">데워지면</span><span class="l">구름이 모인다</span></h2><p>수온이 대략 26.5℃를 넘는 바다에서는 수증기가 쉼 없이 올라옵니다. 수증기가 구름으로 바뀌며 내놓은 열이 공기를 데우고, 데워진 공기는 더 빠르게 솟습니다. 그 아래 기압은 조금씩 낮아집니다.</p></div></section>
+<section id="s2"><div class="t"><h2 class="swap" aria-label="열대저압부에서 태풍으로"><div class="a">열대저압부</div><div class="b">태풍</div></h2><div class="big live">지금 초속 <u>14</u>m</div><p>중심 부근 최대풍속이 초속 17m에 이르면 부르는 말이 바뀝니다. 그때부터 태풍이고, 고유한 이름도 하나 받습니다.</p><p>초속 17m는 시속으로 약 61km입니다. 구름은 이제 제멋대로 떠 있지 않고 중심을 향해 감깁니다.</p></div></section>
+<section id="s3"><div class="t"><h2 aria-label="눈 안은 고요하다"><span class="l">눈 안은</span><span class="l">고요하다</span></h2><p>회전이 빨라지면 공기는 중심까지 파고들지 못하고 그 둘레에서 솟구칩니다. 가운데에는 가라앉는 공기만 남아 구름이 걷힙니다.</p><p>눈의 지름은 보통 30~60km입니다.</p></div></section>
+<section id="s4"><div class="t"><h2 aria-label="가장 센 바람은 눈벽에 있다"><span class="l">가장 센 바람은</span><span class="l">눈벽에 있다</span></h2><p>태풍을 반으로 자른 모습입니다. 바다 위로 빨려든 공기가 눈벽에서 솟구쳐, 꼭대기에서 바깥으로 퍼집니다.</p></div></section>
+<section id="s5"><div class="t"><h2 aria-label="고기압을 끼고 북으로 휜다"><span class="l">고기압을</span><span class="l">끼고 북으로</span><span class="l">휜다</span></h2><p>북태평양고기압의 가장자리를 따라 북서쪽으로 가던 태풍은, 중위도에서 편서풍을 만나 북동쪽으로 꺾이며 빨라집니다.</p><p>진행 방향의 오른쪽은 태풍의 바람에 이동 속도가 더해져 더 위험합니다.</p></div></section>
+<section id="s6"><div class="t"><h2 aria-label="바다가 식으면 바람도 멎는다"><span class="l">바다가 식으면</span><span class="l">바람도</span><span class="l">멎는다</span></h2><p>찬 바다나 육지 위에서는 수증기 공급이 끊깁니다. 눈이 메워지고 구름은 한쪽으로 쓸려 흩어집니다.</p><p>찬 공기와 섞여 온대저기압으로 바뀌기도 하는데, 이때도 강한 비바람은 남을 수 있습니다.</p></div></section>
+</main>
+<aside id="panel" aria-label="예시 태풍의 계기"><div class="g"><svg viewBox="0 0 76 76"><path d="M14 62A34 34 0 1 1 62 62" fill="none" stroke="#0a3b55" stroke-width="3"/><path id="dots" d="" stroke="#0a3b55" stroke-width="2.5"/><path id="ndl" d="M38 46L38 10" stroke="#ff6417" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="38" r="5" fill="#0a3b55"/></svg><div><b><u id="pv" style="text-decoration:none">1006</u><i>hPa</i></b><span>중심기압</span></div></div>
+<div class="g"><svg viewBox="0 0 76 76"><path id="barb" d="" fill="#0a3b55" stroke="#0a3b55" stroke-width="3" stroke-linejoin="round"/></svg><div><b><u id="vv" style="text-decoration:none">10</u><i>m/s</i></b><span>중심 최대풍속</span></div></div><small>수치는 설명용 예시 태풍입니다.</small></aside>
+<div class="lab" id="l0">눈<em>공기가 천천히 가라앉는다</em></div><div class="lab" id="l1">눈벽<em>상승기류가 가장 강하다</em></div><div class="lab x" id="l2">나선 비구름대</div><div class="lab x" id="l3">바다가 내주는 수증기</div>
+<footer><div><div class="big">같은 바다에서 또 구름이 모인다</div><a href="#s0">처음부터 다시 보기</a></div><p>기압과 풍속, 이동 경로는 이해를 돕기 위한 예시 태풍의 값이며 실제 관측 기록이나 예보가 아닙니다. 풍속 깃은 긴 깃 하나가 5m/s, 삼각 깃발이 25m/s입니다. 가상의 과학관으로 만든 데모 사이트입니다.</p></footer>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],D=document.documentElement;
+const RE=matchMedia('(prefers-reduced-motion:reduce)').matches;
+D.classList.add('js',RE?'re':'mo');
+const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,ss=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x)-1;return 1+2.4*x*x*x+1.4*x*x};
+/* ---------- split headings ---------- */
+const heads=$$('section').map(s=>{const h=s.querySelector('h1,h2'),cs=[];
+ h.querySelectorAll('.l,.a,.b').forEach((l,li)=>{const tx=l.textContent;l.textContent='';l.setAttribute('aria-hidden','true');[...tx].forEach((ch,i)=>{const e=document.createElement('span');e.className='c';e.style.setProperty('--i',i);e.textContent=ch===' '?'\u00a0':ch;l.append(e);cs.push({e,li,i,n:cs.length,r:Math.sin(cs.length*12.9+li*4)*.5+.5})})});
+ return {t:s.querySelector('.t'),h,cs,ps:[...s.querySelectorAll('p,.live')]}});
+/* ---------- storm keyframes : example typhoon ---------- */
+const KEY=['V','P','org','eye','S','cx','dens','band','env','sst','shear','clr'];
+const K=[
+[0,  54,920,1,1,   .56,.665,1,  0,  0,.75,0,.9],
+[.8, 54,920,1,1,   .78,.62,1,   0,  0,.8,0,.5],
+[2,  9,1007,0,0,   .50,.68,.9,  1,  0,1,0,1],
+[3,  12,1004,.2,0, .50,.68,1,   1,  0,1,0,1],
+[4,  14,1001,.45,0,.46,.68,1,   1,  0,1,0,1],
+[5,  25,988,.95,.25,.52,.68,1,  1,  0,.9,0,1],
+[6,  42,958,1,1,   1.75,.5,1,   1,  0,.8,0,0],
+[7,  47,944,1,1,   2.05,.5,1,   1,  0,.8,0,0],
+[8,  54,920,1,1,   .36,.65,1,    2,  0,.75,0,1],
+[9,  54,920,1,1,   .38,.65,1,    2,  0,.7,0,1],
+[10, 50,930,1,1,   .17,.7,1,    1,  1,.6,0,1],
+[11, 36,962,.95,.7,.17,.7,1,    1,  1,.3,.35,1],
+[12, 22,984,.7,0,  .48,.66,.85, 1,  0,.08,.8,1],
+[13, 9,1002,.25,0, .56,.72,.38, 1,  0,0,1.2,1]];
+function at(T){let i=0;while(i<K.length-2&&T>K[i+1][0])i++;const a=K[i],b=K[i+1],t=ss((T-a[0])/(b[0]-a[0])),o={};KEY.forEach((k,j)=>o[k]=mix(a[j+1],b[j+1],t));return o}
+/* ---------- layout ---------- */
+const EYE=.17;let W,H,mob,dpr,tops=[],pathPts=[],M;
+const secEls=$$('section'),panel=$('#panel');
+function pathAt(u){const f=cl(u)*(pathPts.length-1),i=Math.min(f|0,pathPts.length-2),a=pathPts[i],b=pathPts[i+1];return[mix(a[0],b[0],f-i),mix(a[1],b[1],f-i)]}
+function layout(){W=innerWidth;H=innerHeight;mob=W<=820;dpr=Math.min(devicePixelRatio||1,mob?1.5:1.75);M=mob?Math.min(W*.95,H*.62):Math.min(H,W*.72);
+ tops=secEls.map(e=>e.offsetTop);tops.push(secEls[6].offsetTop+secEls[6].offsetHeight);
+ const p=mob?[[.95,.70],[.04,.72],[.0,.50],[.97,.47]]:[[.93,.70],[.42,.66],[.44,.24],[.84,.1]];
+ pathPts=[];for(let i=0;i<=60;i++){const t=i/60,m=1-t;pathPts.push([0,1].map(k=>(m*m*m*p[0][k]+3*m*m*t*p[1][k]+3*m*t*t*p[2][k]+t*t*t*p[3][k])*(k?H:W)))}
+ const d='M'+pathPts.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L');$('.tr0').setAttribute('d',d);$('.tr1').setAttribute('d',d);
+ $('.tr1').setAttribute('pathLength',1);$('.tr1').style.strokeDasharray='1 1.1';
+ let g='';for(let i=0;i<9;i++){g+=`<path d="M${W*i/8} 0Q${W*(i/8*.94+.03)} ${H/2} ${W*i/8} ${H}"/><path d="M0 ${H*i/7}Q${W/2} ${H*i/7+26} ${W} ${H*i/7}"/>`}$('#map .grid').innerHTML=g;
+ const hx=W*(mob?.84:.87),hy=H*(mob?.6:.41);hiP=[hx,hy];$('#map .hi').innerHTML=[.1,.165,.23].map(r=>`<ellipse class="iso" cx="${hx}" cy="${hy}" rx="${r*M*1.3}" ry="${r*M*.8}"/>`).join('');
+ $('#map .tx').innerHTML=`<text class="H" text-anchor="middle" x="${hx}" y="${hy+(mob?16:20)}">고</text>`+(mob?'':`<text x="${W*.47}" y="${H*.15}">편서풍 →</text><text x="${pathPts[6][0]-60}" y="${pathPts[6][1]+44}">예시 경로</text>`);
+ secC.width=W*dpr;secC.height=H*.62*dpr;secH=H*.62;
+ if(!RE){const t=heads[0].cs;t.forEach(c=>c.e.style.transform='');t.forEach(c=>{const b=c.e.getBoundingClientRect();c.x=b.left+b.width/2;c.y=b.top+b.height/2})}
+ R.resize()}
+let hiP=[0,0],secH=0;const secC=$('#sec'),sx=secC.getContext('2d');
+/* ---------- wind particles (CPU) ---------- */
+const N=innerWidth<=820?3600:8000,px=new Float32Array(N),py=new Float32Array(N),life=new Float32Array(N),mx=new Float32Array(N),buf=new Float32Array(N*6);
+const st={x:0,y:0,S:300},ptr={x:-999,y:-999,a:0,ta:0};let cur=at(0),bandPx=0;
+function spawn(i){if(Math.random()<.42){const a=Math.random()*6.283,r=st.S*(EYE*1.15+Math.pow(Math.random(),1.3)*2.1);px[i]=st.x+Math.cos(a)*r;py[i]=st.y+Math.sin(a)*r}else{px[i]=Math.random()*W;py[i]=Math.random()*(H-bandPx)}
+ mx[i]=life[i]=.7+Math.random()*2.4}
+function step(dt,dcx,dcy,ds){const C=cur,Rm=EYE*st.S,E=Rm*mix(.35,1,C.eye),k=C.V/54,sp=mix(150,560,k)*(M/900+.15),inf=mix(.55,.36,C.eye),cap=mix(.5,1,C.org),hs=33/Math.max(C.V,1);let n=0;
+ const env=C.env,hr=M*.3,pR=M*.17;
+ for(let i=0;i<N;i++){let ax=px[i],ay=py[i];
+  ax=st.x+(ax-st.x+dcx)*ds;ay=st.y+(ay-st.y+dcy)*ds;
+  let dx=ax-st.x,dy=ay-st.y,r=Math.sqrt(dx*dx+dy*dy)+.01,q=r/Rm;
+  let v=q<1?q:Math.pow(q,-.55);const loc=v;v*=sp;
+  const tx=dy/r,ty=-dx/r;let rad=-inf*cl((r-E)/(Rm*2)+.06);if(r<E)rad=.5*C.eye;
+  let vx=(tx+dx/r*rad)*v,vy=(ty+dy/r*rad)*v;
+  if(C.org<1){const w=(1-C.org)*46;vx+=w*Math.sin(ay*.009+ax*.004+tm*.2);vy+=w*Math.cos(ax*.011-tm*.15)*.8}
+  if(env>.01){const hx=ax-hiP[0],hy=ay-hiP[1],h=Math.sqrt(hx*hx*.4+hy*hy)+1,g=Math.exp(-h/hr)*150*env;vx+=-hy/h*g;vy+=hx*.63/h*g;vx+=cl(1-ay/(H*.32))*230*env}
+  if(C.shear>.01)vx+=C.shear*70,vy-=C.shear*30;
+  if(ptr.a>.01){const gx=ax-ptr.x,gy=ay-ptr.y,gr=Math.sqrt(gx*gx+gy*gy)+1,g=Math.exp(-gr/pR)*cl(gr/24)*620*ptr.a;vx+=(gy/gr-gx/gr*.55)*g;vy+=(-gx/gr-gy/gr*.55)*g}
+  const bx=ax+vx*dt,by=ay+vy*dt;px[i]=bx;py[i]=by;life[i]-=dt;
+  const f=cl(Math.min(life[i]*2.4,(mx[i]-life[i])*4));
+  const j=n*6;buf[j]=ax;buf[j+1]=ay;buf[j+2]=bx;buf[j+3]=by;buf[j+4]=f*cl(.3+loc*.75*k+.1);buf[j+5]=cl((loc-hs-.06)*4)*(.3+.7*((i*.618)%1));n++;
+  if(life[i]<=0||bx<-60||by<-60||bx>W+60||by>H+60||(C.eye>.5&&r<Rm*.8))spawn(i)}
+ return n}
+/* ---------- renderers ---------- */
+const VS=`#version 300 es
+in vec2 p;out vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
+const CLOUD=`#version 300 es
+precision highp float;in vec2 uv;out vec4 o;uniform vec2 res;uniform vec4 st;uniform vec4 a;uniform vec4 b;uniform vec3 pt;uniform vec4 clr;uniform float t;
+float h(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float s=0.,w=.52;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){s+=w*n(p);p=m*p+3.1;w*=.5;}return s;}
+vec2 rt(vec2 q,float g){float c=cos(g),s=sin(g);return vec2(c*q.x+s*q.y,-s*q.x+c*q.y);}
+void main(){vec2 P=uv*res;
+ vec2 g=P-pt.xy;float gr=length(g);P=pt.xy+rt(g,1.5*pt.z*exp(-gr/(res.y*.11)));
+ float org=a.x,eye=a.y,V=a.z,dens=a.w,sh=b.x;
+ vec2 q=(P-st.xy)/st.z;float E=.17;vec2 q0=q;
+ q-=sh*vec2(.32,.2)*smoothstep(.1,1.6,length(q));
+ float r=length(q)+1e-4,an=atan(q.y,q.x),lr=log(r+.05);
+ float w=(r<E?1./E:pow(E/r,.62)/r)*mix(.10,.46,V);
+ float T=5.,f1=fract(t/T),f2=fract(t/T+.5),k=mix(.3,2.3,org);
+ vec2 sd=vec2(floor(t/T),floor(t/T+.5))*mix(.0,.0,org);
+ float g1=-k*lr+w*(f1-.5)*T,g2=-k*lr+w*(f2-.5)*T;
+ float F=mix(3.1,4.3,org);
+ float c1=fb(rt(q,g1)*F+7.),c2=fb(rt(q,g2)*F+19.);
+ float bl=abs(2.*f1-1.);float c=mix(c1,c2,bl);c=(c-.5)/mix(1.,.76,1.-abs(2.*bl-1.))+.5;
+ float ph=an+2.75*lr-t*.10;
+ float bd=cos(2.*ph+(c-.5)*2.6)*.62+cos(3.*ph+1.7)*.2;
+ float core=exp(-pow(r/.62,2.4));
+ float spiral=c+core*.62+bd*.42*smoothstep(.2,.7,r)*exp(-r*.25)-.10-r*.155;
+ vec2 qq=q0*1.0;float cl=0.;
+ cl+=exp(-dot(qq-vec2(.28,.2),qq-vec2(.28,.2))*7.);cl+=exp(-dot(qq+vec2(.42,.12),qq+vec2(.42,.12))*8.);cl+=exp(-dot(qq-vec2(-.05,-.46),qq-vec2(-.05,-.46))*9.);cl+=.8*exp(-dot(qq-vec2(.62,-.3),qq-vec2(.62,-.3))*11.);cl+=.7*exp(-dot(qq-vec2(-.2,.6),qq-vec2(-.2,.6))*12.);
+ float clus=c*1.25+cl*.42-.42;
+ float d=mix(clus,spiral,smoothstep(0.,1.,org))+sh*.1*cos(an-.6);
+ vec2 z=(P/res-clr.xy)/clr.zw;d-=b.y*.62*exp(-dot(z,z)*1.1);
+ d-=(1.-dens)*.42;
+ float al=smoothstep(.40,.74,d);
+ float ew=r+(c-.5)*.05;float ho=smoothstep(E*.80,E*1.12,ew);
+ al*=mix(1.,ho,eye);
+ float he=al*(.35+.8*c+core*.35)+eye*.32*exp(-pow((r-E*1.42)/(E*.4),2.));he*=mix(1.,smoothstep(E*.7,E*1.5,ew),eye);
+ o=vec4(he,al,fb(P/res.y*9.+t*.05),1.);}`;
+const FADE=`#version 300 es
+precision mediump float;in vec2 uv;out vec4 o;uniform float k;void main(){o=vec4(0,0,0,k);}`;
+const LV=`#version 300 es
+in vec2 p;in vec4 s;in vec2 c;uniform vec2 res;uniform float w;out vec3 v;void main(){vec2 d=s.zw-s.xy;float l=length(d);d=l>.001?d/l:vec2(1,0);vec2 n=vec2(-d.y,d.x);vec2 q=mix(s.xy-d*.6,s.zw+d*.6,p.x*.5+.5)+n*p.y*w;v=vec3(c,p.y);gl_Position=vec4(q/res*vec2(2,-2)+vec2(-1,1),0,1);}`;
+const LF=`#version 300 es
+precision mediump float;in vec3 v;out vec4 o;void main(){float e=v.x*(1.-v.z*v.z*.7);o=vec4(e,e*v.y,0,1);}`;
+const COMP=`#version 300 es
+precision highp float;in vec2 uv;out vec4 o;uniform sampler2D C,P;uniform vec2 res;uniform float sst;uniform float t;uniform float env;
+void main(){vec2 px=1./res;vec4 c=texture(C,uv);vec2 L=vec2(-.75,.66);
+ float d1=c.r-texture(C,uv+L*px*5.).r,d2=c.r-texture(C,uv+L*px*16.).r,d3=c.r-texture(C,uv+L*px*44.).r;
+ float lit=d1*1.5+d2*.9+d3*.5;
+ vec3 cold=vec3(.075,.275,.375),mid=vec3(.055,.37,.53),warm=vec3(.06,.50,.60);
+ float la=uv.y*.7+uv.x*.12;vec3 sea=mix(mix(cold,mid,smoothstep(0.,.5,sst)),mix(mid,warm,.75),smoothstep(.45,1.,sst));
+ sea=mix(sea*1.10,sea*.80,la);sea=mix(sea,mix(warm,cold,smoothstep(.1,1.,uv.y)),env*.7);
+ sea*=.90+.22*c.b;
+ float shd=texture(C,uv+L*px*34.).g;sea*=1.-.38*shd*(1.-c.g);
+ vec3 cd=mix(vec3(.50,.68,.78),vec3(1.),clamp(.70+lit*1.15,0.,1.));cd=mix(cd,vec3(.46,.65,.76),.20*(1.-smoothstep(.2,.9,c.r)));
+ vec3 col=mix(sea,cd,c.g*.985);
+ vec4 q=max(texture(P,uv)-.04,0.);
+ col=mix(col,mix(vec3(.94,.985,1.),vec3(.19,.47,.62),smoothstep(.25,.8,c.g)),q.r*mix(.88,.42,c.g));
+ col=mix(col,vec3(1.,.392,.09),clamp(q.g*1.7,0.,.95));
+ o=vec4(col,1.);}`;
+let tm=20;
+function glR(cv){const gl=cv.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'high-performance'});if(!gl)throw 0;
+ const hf=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float');
+ const pr=(v,f)=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([k,s])=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)});gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'s');gl.bindAttribLocation(p,2,'c');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('link');const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return{p,u}};
+ const A=pr(VS,CLOUD),B=pr(VS,FADE),L=pr(LV,LF),Z=pr(VS,COMP);
+ const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const vq=gl.createVertexArray();gl.bindVertexArray(vq);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ const vl=gl.createVertexArray();gl.bindVertexArray(vl);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ const ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,buf.byteLength,gl.DYNAMIC_DRAW);
+ gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,24,0);gl.vertexAttribDivisor(1,1);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,2,gl.FLOAT,false,24,16);gl.vertexAttribDivisor(2,1);
+ const tgt=()=>({t:gl.createTexture(),f:gl.createFramebuffer()}),c=tgt(),p=tgt();let vw,vh;
+ const size=(o,w,h)=>{o.w=w;o.h=h;gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,hf?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,hf?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.bindFramebuffer(gl.FRAMEBUFFER,o.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,o.t,0);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)};
+ return{resize(){vw=W;vh=cv.clientHeight;cv.width=vw*dpr;cv.height=vh*dpr;const s=Math.min(1,dpr*.72);size(c,vw*s|0,vh*s|0);size(p,cv.width,cv.height)},
+ trail(n,dt){gl.bindFramebuffer(gl.FRAMEBUFFER,p.f);gl.viewport(0,0,p.w,p.h);gl.enable(gl.BLEND);gl.blendEquation(gl.FUNC_ADD);gl.blendFunc(gl.ZERO,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(B.p);gl.uniform1f(B.u.k,1-Math.exp(-dt*3.4));gl.bindVertexArray(vq);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  gl.blendEquation(gl.MAX);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(L.p);gl.uniform2f(L.u.res,vw,vh);gl.uniform1f(L.u.w,mob?.75:.9);gl.bindVertexArray(vl);gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferSubData(gl.ARRAY_BUFFER,0,buf,0,n*6);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);gl.disable(gl.BLEND)},
+ draw(){const C=cur;gl.bindVertexArray(vq);gl.bindFramebuffer(gl.FRAMEBUFFER,c.f);gl.viewport(0,0,c.w,c.h);gl.useProgram(A.p);const u=A.u;gl.uniform2f(u.res,vw,vh);gl.uniform4f(u.st,st.x,vh-st.y,st.S,0);gl.uniform4f(u.a,C.org,C.eye,C.V/54,C.dens);gl.uniform4f(u.b,C.shear,C.clr,0,0);gl.uniform3f(u.pt,ptr.x,vh-ptr.y,ptr.a);
+  if(mob)gl.uniform4f(u.clr,.4,.86,1.1,.27);else gl.uniform4f(u.clr,.12,.6,.3,.62);gl.uniform1f(u.t,tm);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(Z.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,c.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,p.t);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(Z.u.C,0);gl.uniform1i(Z.u.P,1);gl.uniform2f(Z.u.res,vw,vh);gl.uniform1f(Z.u.sst,C.sst);gl.uniform1f(Z.u.env,C.env);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}}
+function c2R(cv){const x=cv.getContext('2d');let first;return{resize(){cv.width=W;cv.height=cv.clientHeight;first=1},trail(n,dt){x.globalAlpha=first?1:1-Math.exp(-dt*2.2);first=0;x.fillStyle='#176a92';x.fillRect(0,0,W,cv.height);x.lineWidth=1.5;
+ for(let b=0;b<4;b++){x.globalAlpha=b==3?.95:.35+b*.28;x.strokeStyle=b==3?'#ff6417':'#fff';x.beginPath();for(let i=0;i<n;i++){const j=i*6,k=buf[j+5]>.3?3:Math.min(2,buf[j+4]*3|0);if(k==b){x.moveTo(buf[j],buf[j+1]);x.lineTo(buf[j+2],buf[j+3])}}x.stroke()}},draw(){}}}
+let R;try{R=glR($('#gl'))}catch(e){console.info('2D fallback');const o=$('#gl'),n=o.cloneNode();o.replaceWith(n);R=c2R(n)}
+/* ---------- cross-section ---------- */
+const puff=document.createElement('canvas');puff.width=puff.height=128;{const g=puff.getContext('2d'),R1=i=>{const v=Math.sin(i*91.7)*4375.5;return v-Math.floor(v)},bl=(x,y,r,c,e)=>{const q=g.createRadialGradient(x,y,r*.2,x,y,r);q.addColorStop(0,`rgba(${c},${e})`);q.addColorStop(.6,`rgba(${c},${e*.55})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(0,0,128,128)};
+ for(let i=0;i<26;i++){const a=R1(i)*6.28,d=Math.sqrt(R1(i+50))*36,x=64+Math.cos(a)*d*1.15,y=64+Math.sin(a)*d*.8,r=13+R1(i+90)*11;bl(x+2,y+6,r,'122,170,194',.5);bl(x,y,r*.92,'255,255,255',.95)}}
+const rnd=(i,k=1)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
+const FL=[...Array(170)].map((_,i)=>({s:rnd(i),j:rnd(i,2),d:i%2?1:-1,v:.75+rnd(i,3)*.5}));
+function flow(s,j,Ro,ew,hh){let x,y;const low=.05+j*.1,top=.80+j*.13,wx=ew*(1.06+j*.42);
+ if(s<.38){const q=s/.38;x=mix(Ro,wx,1-(1-q)*(1-q)*.55-(1-q)*.45);y=low}
+ else if(s<.68){const q=(s-.38)/.3;x=wx+ew*q*q*.75;y=mix(low,top,q*q*(3-2*q))}
+ else{const q=(s-.68)/.32;x=mix(wx+ew*.75,Ro*1.06,q*q*.6+q*.4);y=top+.02*Math.sin(q*3)}
+ return[x,y*hh]}
+let pvO='';
+function section(dt){const C=cur,h=bandPx;sx.setTransform(dpr,0,0,dpr,0,0);sx.clearRect(0,0,W,secH);if(h<2)return;
+ const top=secH-h,sea=cl(h*.12,16,34),big=cl(C.band-1),X=st.x,g=sx.createLinearGradient(0,top,0,secH);g.addColorStop(0,'#a6cfdf');g.addColorStop(1,'#e2f0f4');
+ const pad=mob?mix(58,58,big):0,hh=(h-sea-pad)*.95,base=secH-sea,room=mob?W*.5:Math.min(W-X,X-300*(1-big)),Ro=mob?W*.55:mix(Math.max(room,W*.3),W*.52,big),z=cl((st.S/M-.6)/1.1),ew=mix(hh*.12,mob?Ro*.24:Ro*.125,Math.max(big,.35))*mix(.2,1,C.eye)*mix(1,mob?1.9:2.6,z);
+ sx.save();sx.beginPath();sx.rect(0,top,W,h);sx.clip();
+ const org=C.org,den=C.dens,pw=C.V/54;
+ const P=(x,y,s,a)=>{sx.globalAlpha=a;sx.drawImage(puff,X+x-s/2,base-y-s/2,s,s)};
+ // scattered clusters
+ const lo=1-org;if(lo>.02)for(let i=0;i<46;i++){const c=i%5,bx=(c-2)*Ro*.36+(rnd(i)-.5)*Ro*.22,hy=(.15+rnd(i,4)*.5*(.6+.4*Math.sin(tm*.5+c)))*hh;P(bx,hy,hh*(.3+rnd(i,5)*.2),lo*.85*den)}
+ if(org>.05)for(const d of[-1,1]){
+  for(let b=0;b<3;b++){const bx=ew*2.9+(Ro-ew*2.9)*(.12+b*.34),bh=(.62-b*.13)*org;for(let i=0;i<13;i++){const y=rnd(i+b*20,6);P(d*(bx+(rnd(i+b*20,7)-.5)*hh*.2+Math.sin(tm*.7+i)*3),(.1+y*bh)*hh,hh*(.32+.16*rnd(i,8)),org*.9*den*(1-C.shear*.35*(d<0)))}}
+  for(let i=0;i<20;i++){const q=i/19;P(d*(ew*1.7+(Ro*.92-ew*1.7)*q),(.86-.05*q+.02*Math.sin(tm+i))*hh,hh*(.34-.13*q),org*.75*den*cl(C.V/40))}
+  for(let i=0;i<34;i++){const q=(i/34+tm*.09*pw)%1,w=.5+q*.35;P(d*(ew*(1.3+q*q*.85)+(rnd(i,9)-.4)*ew*w*.62+(1-C.eye)*-ew*.9*rnd(i,11)),(.05+q*.82)*hh*mix(.6,1,org),hh*(.27+.13*rnd(i,10))*mix(1,.8+ew/hh,.4),org*.96*den*cl(q*8)*cl((1-q)*6+.5))}}
+ // flow lines
+ sx.lineCap='round';const cw=[[],[]];for(const f of FL){f.s=(f.s+dt*f.v*mix(.05,.2,pw))%1;const n=8;let pts=[];for(let k=0;k<n;k++){const s=f.s-k*.010;if(s<0)break;pts.push(flow(s,f.j,Ro,ew,hh))}if(pts.length>1)cw[f.s>.38&&f.s<.69?1:0].push([f.d,pts])}
+ cw.forEach((L,i)=>{sx.globalAlpha=(i?1:.6)*cl(org*1.3,.12,1);sx.strokeStyle=i?'#ff6417':'#0a3b55';sx.lineWidth=i?mix(2,3.4,big):mix(1.3,2,big);sx.beginPath();for(const[d,p]of L){sx.moveTo(X+d*p[0][0],base-p[0][1]);for(const q of p)sx.lineTo(X+d*q[0],base-q[1])}sx.stroke()});
+ if(C.eye>.2){sx.globalAlpha=C.eye*.7;sx.strokeStyle='#0a3b55';sx.lineWidth=1.5;sx.setLineDash([4,8]);sx.lineDashOffset=-tm*14;sx.beginPath();for(let i=-1;i<2;i++){const x=X+i*ew*.42;sx.moveTo(x,base-hh*.6);sx.lineTo(x,base-hh*.16);sx.moveTo(x-4,base-hh*.16-6);sx.lineTo(x,base-hh*.16);sx.lineTo(x+4,base-hh*.16-6)}sx.stroke();sx.setLineDash([])}
+ sx.globalAlpha=1;if(!mob){sx.globalCompositeOperation='destination-out';const f=sx.createLinearGradient(250,0,440,0);f.addColorStop(0,'#000');f.addColorStop(1,'#0000');sx.fillStyle=f;sx.fillRect(0,top,440,h)}
+ sx.globalCompositeOperation='destination-over';sx.fillStyle=g;sx.fillRect(0,top,W,h);sx.restore();
+ // sea
+ const hot=C.sst;sx.fillStyle=`rgb(${mix(18,16,hot)|0},${mix(72,122,hot)|0},${mix(98,150,hot)|0})`;sx.beginPath();sx.moveTo(0,secH);for(let x=0;x<=W+12;x+=12){const r=Math.abs(x-X)/Ro;sx.lineTo(x,base+Math.sin(x*.05+tm*2.2)*(1+3*pw*Math.exp(-r*2))-6*pw*Math.exp(-r*r*20))}sx.lineTo(W,secH);sx.fill();
+ sx.fillStyle='#fff';sx.fillRect(0,top,W,3);
+ // labels
+ const L=[[ $l[0],X,base-hh*.78,.5],[ $l[1],X+ew*(mob?2.15:2.6),base-hh*.44,0],[ $l[2],X-ew*2.9-(Ro-ew*2.9)*.28,base-hh*.72,.5],[ $l[3],X-Ro*.5,base+sea-4,0]];
+ L.forEach(([e,x,y,c],i)=>{const k=back(cl(big*2.2-1-i*.12));e.style.opacity=cl(k);if(k>.01)e.style.transform=`translate(${x}px,${y-secH+(1-k)*30}px) translateX(${-c*100}%)`})}
+const $l=[0,1,2,3].map(i=>$('#l'+i));$l[3].style.color='#fff';$l[0].style.textAlign='center';
+/* ---------- gauges ---------- */
+{let d='';for(let i=0;i<=10;i++){const a=(-135+27*i-90)*Math.PI/180;d+=`M${38+Math.cos(a)*28} ${38+Math.sin(a)*28}L${38+Math.cos(a)*33} ${38+Math.sin(a)*33}`}$('#dots').setAttribute('d',d)}
+let gO='';function gauges(){const v=Math.round(cur.V),p=Math.round(cur.P);$('#ndl').setAttribute('transform',`rotate(${((p-900)/110*270-135+Math.sin(tm*9)*cur.V*.025).toFixed(1)} 38 38)`);if(gO===v+'|'+p)return;gO=v+'|'+p;$('#pv').textContent=p;$('#vv').textContent=v;live.textContent=v;
+ let n=Math.round(v/2.5),y=6,d='M10 72L10 6';while(n>=10){d+=`M10 ${y}L42 ${y+3}L10 ${y+13}Z`;y+=16;n-=10}while(n>=2){d+=`M10 ${y}L42 ${y-5}`;y+=9;n-=2}if(n)d+=`M10 ${y+(y<8?9:0)}l16 -3`;$('#barb').setAttribute('d',d);
+ const on=v>=17;swap.classList.toggle('on',on);live.parentNode.classList.toggle('on',on)}
+const live=$('.live u'),swap=$('.swap');
+/* ---------- type in the wind ---------- */
+let act=-1;const nav=$$('header nav a');
+function type(T,vel){const G=x=>Math.sin(tm*1.7-x*.55)*.6+Math.sin(tm*.73-x*.31+2)*.4,pw=cur.V/54;
+ heads.forEach((h,i)=>{const k=i?cl((T-(2*i-1)-.42)/.58):1,o=i<6?cl((T-(2*i+1))/.42):0,vis=k>0&&o<1;
+  if(vis!==h.vis){h.vis=vis;h.t.style.visibility=vis?'visible':'hidden'}if(!vis)return;
+  const lean=pw*13+cl(vel*4,-14,22);
+  h.cs.forEach((c,n)=>{const g=G(n+c.li*2);let tf='',op=1;
+   if(i===0){const intro=back((tm-20.15-c.i*.09-c.li*.16)/1.05),e=cl((T-.06-(1-cl(c.x/W))*.22-c.r*.12)/.62),ee=e*e*(3-2*e);
+     const dx=c.x-st.x,dy=c.y-st.y,r=Math.hypot(dx,dy)*(1-ee),a=Math.atan2(dy,dx)-ee*ee*4.2;
+     const X=st.x+Math.cos(a)*r-c.x,Y=st.y+Math.sin(a)*r-c.y;
+     tf=`translate(${(e?X:0)-(1-intro)*W*.8}px,${e?Y:g*3}px) rotate(${-ee*250}deg) skewX(${-(9+g*6+lean*.35+(1-cl(intro))*42)}deg) scale(${1-ee*.94})`;op=cl((1-ee)*5)*cl((tm-20.1-c.i*.09-c.li*.16)*5)}
+   else if(i===1){const q=ss(k*1.7-c.r*.7),w=Math.sin(tm*1.3+n*.8);tf=`translate(${w*(1-q)*22}px,${(1-q)*H*.34+w*2-o*H*.3*(c.r+.4)}px) scale(${mix(.7,1,q)},${mix(1.7,1,q)}) skewX(${-g*3}deg)`;op=q*(1-o)}
+   else if(i===2){return}
+   else if(i===3){tf=`skewX(${-(1-k)*30}deg)`;op=1}
+   else if(i===4){const d=c.li?1:-1,q=back(k*1.5-c.i*.05);tf=`translate(${d*(1-q)*W*.5}px,0) skewX(${-lean*.9-g*5-d*(1-q)*20}deg)`;op=cl(k*3-c.i*.1)*(1-o)}
+   else if(i===5){const q=back(k*1.35-n*.035),u=1-q;tf=`translate(${u*W*.36-o*0}px,${u*u*H*.34-o*o*H*.5*(.3+c.r)}px) rotate(${-u*50+o*30}deg) skewX(${-g*4-6}deg)`;op=cl(q*2)*(1-o)}
+   else{const u=cl(T-12),q=back(k*1.4-c.r*.4),calm=1-ss(u*1.2);tf=`translate(${(1-q)*-W*.12}px,${(q-1)*H*.4}px) rotate(${(1-q)*(c.r-.5)*140+g*6*calm}deg) skewX(${-calm*(12+g*9)}deg)`;op=cl(q*1.6)}
+   c.e.style.transform=tf;c.e.style.opacity=op});
+  if(i===2){const q=back(k);h.h.style.transform=`translateX(${(q-1)*W*.6}px)`;h.h.style.opacity=1-o}
+  if(i===3){const rr=EYE*st.S*mix(0,1.02,ss(k*1.15))*(1-o);h.t.style.clipPath=`circle(${rr*1.12}px at 50% 50%)`}
+  h.ps.forEach((p,j)=>{const q=i?ss(k*2-1-j*.12):ss((tm-21.1-j*.2)*1.6),x=i===0?ss(T*4):o;p.style.opacity=q*(1-ss(x*1.6));p.style.transform=i===3?'':`translateX(${(1-q)*(i===4?60:-40)+x*x*160*pw}px)`})});
+ const a=Math.min(6,Math.floor((T+.5)/2));if(a!==act){act=a;nav.forEach((e,i)=>e.classList.toggle('on',i+1===a));$('header').classList.toggle('ink',a===3)}}
+/* ---------- frame ---------- */
+function rawT(){const y=scrollY,v=H;let i=6;while(i>0&&y<tops[i])i--;const pin=Math.max(1,tops[i+1]-tops[i]-v),l=y-tops[i];return l<pin?2*i+cl(l/pin):i===6?13:2*i+1+cl((l-pin)/v)}
+function place(T){cur=at(T);const b=cur.band;bandPx=H*(b<1?mix(0,mob?.27:Math.max(.25,Math.min(.32,190/H)),b):mix(mob?.27:Math.max(.25,Math.min(.32,190/H)),mob?.52:.58,b-1));
+ const u=ss((T-9.85)/1.3),pt=pathAt(u),ph=H-bandPx,z=cl((cur.S-.6)/1.1);
+ const e=cur.env,cx=mob?mix(W>560?.72:.55,.5,z):cur.cx,cy=mob?mix(mix(W>560?.6:.56,W>560?.8:.72,cl(b)),.52,z):mix(.5,.5,z);
+ st.x=mix(cx*W,pt[0],e);st.y=mix(cy*ph+(b<1?(1-b)*0:0),pt[1],e);st.S=cur.S*M*(mob&&cur.S<1?1.05:1)*(mob&&cur.S>1?mix(1.02,1.4,z):mix(1,.82,z));return u}
+let T=0,last=0,run=0;
+function frame(now){if(!run)return;requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/1000||.016);last=now;tm+=dt;
+ const goal=rawT(),pT=T;T+=(goal-T)*(1-Math.exp(-dt*7));if(Math.abs(goal-T)<.0004)T=goal;
+ const ox=st.x,oy=st.y,oS=st.S,u=place(T);
+ ptr.a+=(ptr.ta-ptr.a)*(1-Math.exp(-dt*5));
+ const n=step(dt,st.x-ox,st.y-oy,st.S/oS);
+ R.trail(n,dt);R.draw();section(dt);gauges();type(T,(T-pT)/dt*2);
+ const ph=mob?bandPx:0;panel.style.transform=mob?`translateY(${H-bandPx}px)`:`translateY(${(1-cl(cur.band))*110}%)`;panel.style.opacity=cl(cur.band*2-1);
+ const e=cur.env;mapE.style.opacity=ss(e*1.6-.6);if(e>.2)tr1.style.strokeDashoffset=1-u;
+ const pl=cl(cur.band-1);plumb.style.opacity=pl;if(pl>0)plumb.style.transform=`translate(${st.x-1}px,${st.y}px) scaleY(${pl*(H-bandPx-st.y+bandPx*.12)/100})`}
+const mapE=$('#map'),tr1=$('.tr1'),plumb=$('#plumb'),low=$('#low');
+function go(on){if(RE)return;if(on&&!run){run=1;last=performance.now();requestAnimationFrame(frame)}else if(!on)run=0}
+layout();T=RE?0:rawT();place(T);for(let i=0;i<N;i++){spawn(i);life[i]*=Math.random()}
+function still(i){place(i?2*i+.5:0);cur.band=0;bandPx=0;for(let i=0;i<N;i++)spawn(i);for(let k=0;k<45;k++){const n=step(.03,0,0,1);R.trail(n,.03)}tm=22;R.draw();gauges()}
+if(RE){let c=-1;const f=()=>{let i=6;while(i>0&&scrollY+H*.5<tops[i])i--;if(i!==c)still(c=i)};f();addEventListener('scroll',f,{passive:true});addEventListener('resize',()=>{layout();c=-1;f()})}
+else{for(let k=0;k<50;k++){const n=step(.03,0,0,1);R.trail(n,.03)}go(1);
+ let lw=innerWidth,rt;addEventListener('resize',()=>{if(mob&&innerWidth===lw&&Math.abs(innerHeight-H)<130)return;clearTimeout(rt);rt=setTimeout(()=>{lw=innerWidth;layout()},120)});
+ document.fonts&&document.fonts.ready.then(()=>layout());
+ document.addEventListener('visibilitychange',()=>go(!document.hidden));
+ const mv=e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.ta=ptr.y<H-bandPx?1:0;low.style.opacity=e.pointerType==='mouse'?ptr.ta*.95:0;low.style.transform=`translate(${ptr.x}px,${ptr.y}px)`};
+ addEventListener('pointermove',mv,{passive:true});addEventListener('pointerdown',mv,{passive:true});
+ addEventListener('touchmove',e=>{const t=e.touches[0];ptr.x=t.clientX;ptr.y=t.clientY;ptr.ta=1},{passive:true});
+ const off=()=>{ptr.ta=0;low.style.opacity=0};document.addEventListener('pointerleave',off);addEventListener('touchend',off,{passive:true})}
+})();
+</script>
+</body>
+</html>

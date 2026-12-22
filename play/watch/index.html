@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>느루 그믐</title>
+<meta name="description" content="가상의 한국 기계식 시계 브랜드 '느루'의 신작 '그믐'을 소개하는 제품 필름형 3D 사이트. 밝은 석재 위에 놓인 시계의 무브먼트가 실제 기어비로 돌며 현재 시각을 가리키고, 스크롤하면 부품이 축을 따라 분해됐다가 다시 조립된다.">
+<link rel="canonical" href="https://nadolab.com.de/play/watch/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nadolab.com.de/play/watch/"><meta property="og:title" content="느루 그믐"><meta property="og:description" content="가상의 한국 기계식 시계 브랜드 '느루'의 신작 '그믐'을 소개하는 제품 필름형 3D 사이트. 밝은 석재 위에 놓인 시계의 무브먼트가 실제 기어비로 돌며 현재 시각을 가리키고, 스크롤하면 부품이 축을 따라 분해됐다가 다시 조립된다."><meta property="og:image" content="https://nadolab.com.de/play/watch/cover.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c9cbcb">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"/play/lib/three-0.187.0/build/three.module.js","three/addons/":"/play/lib/three-0.187.0/jsm/"}}</script>
+</head>
+<body>
+<div class="stage" aria-hidden="true">
+  <svg class="still" viewBox="-30 -30 60 60"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f5"/><stop offset=".5" stop-color="#a9adb0"/><stop offset="1" stop-color="#e6e8e8"/></linearGradient><mask id="m"><circle r="15" fill="#fff"/><circle cx="4.6" cy="1.2" r="10.9" fill="#000"/></mask></defs>
+    <rect x="-9" y="-40" width="18" height="80" fill="#55524f"/><circle r="20" fill="url(#g)"/><circle r="17" fill="#d9dbdb"/><circle r="15" fill="#9fa3a6"/>
+    <g fill="none" stroke="#c79f72"><g stroke-width=".9"><circle r="5" stroke-dasharray=".2 .2"/><circle cx="4.7" cy="-6.7" r="6.8" stroke-dasharray=".25 .25"/><circle cx="-3.2" cy="4.9" r="4.3" stroke-dasharray=".2 .2"/><circle cx="-1.2" cy="9.6" r="4.2" stroke-dasharray=".2 .2"/><circle cx="8.6" cy="5.6" r="4"/></g></g>
+    <circle class="mo" r="15" mask="url(#m)"/><circle r="15.9" fill="none" stroke="#26282b" stroke-width=".8" stroke-dasharray=".12 1.545"/>
+    <g stroke="#202327" stroke-linecap="round"><path id="sh" d="M0 1.5 V-8.4" stroke-width="1.3" transform="rotate(-56)"/><path id="sm" d="M0 2 V-14" stroke-width=".9" transform="rotate(48)"/></g><circle r="1" fill="#202327"/></svg>
+  <canvas id="gl"></canvas>
+</div>
+<svg class="wires" aria-hidden="true"></svg>
+
+<header class="top"><a class="brand" href="#hero">느루</a><button class="snd" type="button" aria-pressed="false">째깍 소리 켜기</button></header>
+
+<main>
+<section id="hero" data-h="190"><div class="pin">
+  <div class="hero-copy">
+    <h1><span>그</span><span>믐</span></h1>
+    <p>달이 비운 자리에 무브먼트를 놓은<br>수동 기계식 시계입니다.</p>
+    <p class="now">지금 이 시계는 <time id="now">현재 시각</time>을 가리킵니다.</p>
+  </div>
+</div></section>
+
+<section id="moon" data-h="210"><div class="pin">
+  <div class="moon-copy">
+    <h2><span class="ln"><i>해 뜨기 전,</i></span><span class="ln"><i>마지막으로 남은 달.</i></span></h2>
+    <p>그믐달은 새벽 동쪽 하늘에 잠깐 떴다가 햇빛에 묻힙니다. 다이얼을 그 모양대로 깎았습니다. 중심에서 바깥으로 낸 결이 빛의 방향에 따라 밝아졌다 어두워집니다.</p>
+    <fieldset class="dyes"><legend>다이얼 색을 바꿔 보세요.</legend>
+      <label><input type="radio" name="dye" value="jujube" checked><b style="--c:#6b0a16"></b>대추</label>
+      <label><input type="radio" name="dye" value="celadon"><b style="--c:#1f6f67"></b>청자</label>
+      <label><input type="radio" name="dye" value="indigo"><b style="--c:#123274"></b>쪽</label>
+      <label><input type="radio" name="dye" value="pine"><b style="--c:#1b4a29"></b>솔</label>
+    </fieldset>
+  </div>
+</div></section>
+
+<section id="lift" data-h="340"><div class="pin">
+  <h2>축 하나에<br>아홉 겹.</h2>
+  <ul class="tags">
+    <li data-g="crystal" data-r="17" data-z="7" data-s="1"><b>글라스</b><span>가운데가 0.75mm 솟은 돔형입니다.</span></li>
+    <li data-g="bezel" data-r="19.6" data-z="5.6" data-s="-1"><b>베젤</b><span>한 번에 깎아 거울처럼 닦습니다.</span></li>
+    <li data-g="hands" data-r="0" data-z="6.2" data-s="1"><b>바늘</b><span>가운데를 접어 양면의 밝기가 다릅니다.</span></li>
+    <li data-g="dial" data-r="15" data-z="4.8" data-s="-1"><b>그믐 다이얼</b><span>원에서 원을 덜어 낸 조각입니다.</span></li>
+    <li data-g="motion" data-r="1.5" data-z="4.2" data-s="1"><b>시침 감속 기어</b><span>분침 열두 바퀴를 시침 한 바퀴로 줄입니다.</span></li>
+    <li data-g="bridges" data-r="13" data-z="2.8" data-s="-1"><b>브리지</b><span>손가락처럼 뻗어 기어를 가리지 않습니다.</span></li>
+    <li data-g="bal" data-r="10" data-z="2.4" data-s="1"><b>밸런스</b><span>1초에 다섯 번 방향을 바꿉니다.</span></li>
+    <li data-g="train" data-r="6" data-z="1.6" data-s="-1"><b>기어 트레인</b><span>태엽의 힘을 속도로 바꿉니다.</span></li>
+    <li data-g="plate" data-r="15.4" data-z="-.8" data-s="1"><b>메인플레이트</b><span>둥근 연마 자국을 겹쳐 덮었습니다.</span></li>
+  </ul>
+</div></section>
+
+<section id="train" data-h="460"><div class="pin">
+  <h2>한 바퀴 도는 데 걸리는 시간</h2>
+  <ol class="gears">
+    <li><strong>7시간</strong><div><b>배럴</b><p>감긴 태엽이 풀리며 톱니 84개짜리 통을 돌립니다. 가장 느리고 가장 힘이 셉니다.</p></div></li>
+    <li><strong>1시간</strong><div><b>중간차</b><p>시계 한가운데에서 분침을 그대로 얹고 돕니다. 톱니는 80개입니다.</p></div></li>
+    <li><strong>7분 30초</strong><div><b>삼번차</b><p>톱니 75개로 다음 축을 다시 7.5배 빠르게 돌립니다.</p></div></li>
+    <li><strong>1분</strong><div><b>사번차</b><p>정확히 1분에 한 바퀴라서 초침을 이 축에 바로 꽂았습니다.</p></div></li>
+    <li><strong>6초</strong><div><b>이스케이프 휠</b><p>톱니 15개. 여기까지 온 힘은 이제 한 번에 반 칸씩만 새어 나갑니다.</p></div></li>
+  </ol>
+</div></section>
+
+<section id="beat" data-h="330"><div class="pin">
+  <div class="beat-copy">
+    <h2><span>1초를</span> <span>다섯 번</span> <span>끊는</span> <span>자리.</span></h2>
+    <p>밸런스가 가운데를 지날 때마다 앵커가 까딱하고, 루비 두 개가 톱니를 번갈아 막았다 풀어 줍니다. 째깍은 톱니가 루비에 부딪히는 소리입니다.</p>
+    <p class="slow">지금은 <b>16분의 1 속도</b>로 보고 있습니다.</p>
+  </div>
+  <ul class="tags2">
+    <li data-a="esc"><b>이스케이프 휠</b></li><li data-a="ruby"><b>루비 팔레트</b></li><li data-a="hair"><b>헤어스프링</b></li>
+  </ul>
+</div></section>
+
+<section id="wind" data-h="270"><div class="pin">
+  <div class="wind-copy">
+    <h2>용두를 잡고<br>끌어 보세요.</h2>
+    <p>위로 끌면 태엽이 감기고, 아래로 끌면 헛돕니다. 멈춤쇠가 톱니를 한 칸씩 물고 있어서 감은 태엽은 되풀리지 않습니다.</p>
+    <div class="reserve"><div class="bar"><i></i></div><p>지금 놓으면 <output id="pw">21시간</output> 더 갑니다.</p></div>
+  </div>
+  <button class="crown" type="button" aria-label="용두 감기. 위아래로 끌거나 화살표 위 키를 누르세요."><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="45"/><path d="M48 25v46M39 34l9-9 9 9M39 62l9 9 9-9"/></svg></button>
+</div></section>
+
+<section id="end" data-h="300"><div class="pin">
+  <div class="end-copy">
+    <h2>느루는 ‘한꺼번에 몰아치지 않고<br>오래도록’이라는 뜻입니다.</h2>
+  </div>
+  <dl class="spec">
+    <div><dt>케이스</dt><dd>지름 40mm, 두께 11.3mm 스틸</dd></div>
+    <div><dt>무브먼트</dt><dd>수동 와인딩, 시간당 18,000회 진동</dd></div>
+    <div><dt>구동 시간</dt><dd>끝까지 감았을 때 45시간</dd></div>
+    <div><dt>표시</dt><dd>시, 분, 6시 방향 작은 초침</dd></div>
+    <div><dt>다이얼</dt><dd>대추, 청자, 쪽, 솔</dd></div>
+  </dl>
+  <footer>가상의 브랜드로 만든 데모 사이트입니다.</footer>
+</div></section>
+</main>
+<script src="/play/lib/gsap-3.15.1/gsap.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

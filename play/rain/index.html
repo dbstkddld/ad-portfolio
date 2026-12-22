@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>물끄럼 「장마」</title>
+<meta name="description" content="가상의 앰비언트 음악가 물끄럼의 앨범 「장마」 발매 사이트. 비 오는 밤 창유리를 WebGL로 그려 빗방울이 한국의 밤거리를 굴절시키고, 김 서린 유리에 손가락으로 제목이 써진다. 브라우저에서 합성한 여섯 곡이 재생되면 음마다 빗방울과 간판 불빛이 반응한다.">
+<link rel="canonical" href="https://nadolab.com.de/play/rain/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nadolab.com.de/play/rain/"><meta property="og:title" content="물끄럼 「장마」"><meta property="og:description" content="가상의 앰비언트 음악가 물끄럼의 앨범 「장마」 발매 사이트. 비 오는 밤 창유리를 WebGL로 그려 빗방울이 한국의 밤거리를 굴절시키고, 김 서린 유리에 손가락으로 제목이 써진다. 브라우저에서 합성한 여섯 곡이 재생되면 음마다 빗방울과 간판 불빛이 반응한다."><meta property="og:image" content="https://nadolab.com.de/play/rain/cover.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1c1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Dodum&family=Hahmlet:wght@300;500;700&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="glass" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="mark" href="#hero">물끄럼</a>
+  <nav aria-label="페이지 안 이동">
+    <a href="#album">앨범</a><a href="#ch1" data-ch="0">여섯 곡</a><a href="#package">음반</a><a href="#credits">만든 것들</a>
+  </nav>
+</header>
+
+<main>
+  <section id="hero" class="hero" data-zone="hero">
+    <div class="pin">
+      <h1 class="ink" data-write="장마">장마</h1>
+      <div class="hero-foot">
+        <button class="listen" type="button" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg><span data-play-label>빗소리 켜기</span></button>
+        <p>창밖에 비가 옵니다. 유리에 서린 김은 손가락으로 닦을 수 있고, 가만두면 다시 서립니다.</p>
+      </div>
+      <p class="hero-side">물끄럼의 앰비언트 앨범<br>여섯 곡, 11분</p>
+    </div>
+  </section>
+
+  <section id="album" class="album" data-zone="album">
+    <div class="album-lead">
+      <h2>유월 말부터 한 달 남짓, <br>창문 앞에서 만든 음반입니다.</h2>
+      <p>물끄럼은 2층 작업실 창가에 건반을 놓고 비가 바뀔 때마다 한 곡씩 썼습니다. 퍼붓는 비와 맞는 줄도 모르게 젖는 비, 전철 창에 눕는 비, 처마 끝에서 세는 비, 우산을 두드리는 비. 마지막 곡은 비가 그친 새벽에 썼습니다.</p>
+      <p>소리를 켜면 음 하나가 울릴 때마다 유리에 방울이 하나 맺힙니다. 낮은 북이 울리면 웅덩이가 떨리고, 간판은 제 몫의 음을 기다렸다가 밝아집니다.</p>
+    </div>
+    <ol class="list" aria-label="곡 목록">
+      <li><button type="button" data-track="0"><b>소나기</b><span>우산 없이 정류장까지 달리던 저녁</span><time>1:57</time></button></li>
+      <li><button type="button" data-track="1"><b>가랑비</b><span>자꾸 말을 하다 마는 세 박자 왈츠</span><time>1:43</time></button></li>
+      <li><button type="button" data-track="2"><b>당산철교</b><span>강을 건너는 동안만 옆으로 오는 비</span><time>1:46</time></button></li>
+      <li><button type="button" data-track="3"><b>낙숫물</b><span>박자가 서로 다른 물줄기 네 개</span><time>1:51</time></button></li>
+      <li><button type="button" data-track="4"><b>우산 속</b><span>둘이 쓰면 한쪽 어깨는 늘 젖는다</span><time>1:53</time></button></li>
+      <li><button type="button" data-track="5"><b>갠 새벽</b><span>신호등만 혼자 바뀌는 네 시 반</span><time>1:51</time></button></li>
+    </ol>
+  </section>
+
+  <section id="ch1" class="ch c1" data-zone="0"><div class="pin">
+    <h2 class="ink" data-write="소나기">소나기</h2>
+    <p class="lyric"><span>젖을 만큼 젖고 나니</span><span>뛰지 않아도 되었다</span><span>버스는 제 불빛을 끌고</span><span>우리 앞을 그냥 지나가고</span></p>
+    <p class="memo">천둥이 먼저 오고 피아노가 뒤늦게 뛰기 시작합니다. 네 마디마다 높은 음이 한꺼번에 쏟아지는데, 그때 유리를 보고 있으면 좋습니다.</p>
+  </div></section>
+
+  <section id="ch2" class="ch c2" data-zone="1"><div class="pin">
+    <h2 class="ink" data-write="가랑비">가랑비</h2>
+    <p class="lyric"><span>오는 줄 몰랐어</span><span>소매 끝이 먼저 알았지</span><span>세탁소 불이 꺼질 때까지</span><span>우리는 우산을 펴지 않았다</span></p>
+    <p class="memo">왼손은 골목을 걷고 오른손은 말을 하다 맙니다. 피아노 줄과 망치 사이에 두꺼운 펠트를 끼운 소리입니다.</p>
+  </div></section>
+
+  <section id="ch3" class="ch c3" data-zone="2"><div class="pin">
+    <h2 class="ink" data-write="당산철교">당산철교</h2>
+    <p class="lyric"><span>비가 옆으로 온다</span><span>아니, 우리가 옆으로 간다</span><span>강을 다 건널 때까지만</span><span>전화를 받지 않기로 한다</span></p>
+    <p class="memo">철교에 오르면 전철의 박자가 바뀝니다. 레일 이음매가 내는 덜컹 소리를 북으로 삼고, 같은 음형을 조금씩 어긋나게 쌓았습니다.</p>
+  </div></section>
+
+  <section id="ch4" class="ch c4" data-zone="3"><div class="pin">
+    <h2 class="ink" data-write="낙숫물">낙숫물</h2>
+    <p class="lyric"><span>하나 세고</span><span>둘 세고</span><span>셋은 웅덩이가 세고</span><span>할머니는 문을 반쯤 열어 두고</span></p>
+    <p class="memo">처마 끝 물줄기 네 개가 저마다 다른 박으로 떨어집니다. 다섯, 일곱, 여덟, 열하나. 넷이 한 박에서 만나는 일은 곡이 끝날 때까지 한 번도 없습니다.</p>
+  </div></section>
+
+  <section id="ch5" class="ch c5" data-zone="4"><div class="pin">
+    <h2 class="ink" data-write="우산 속">우산 속</h2>
+    <svg class="arc" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="a1" d="M 90 500 A 410 410 0 0 0 910 500"/><path id="a2" d="M 170 500 A 330 330 0 0 0 830 500"/></defs><text><textPath href="#a1" startOffset="50%">그 말을 하려고 한 정거장을 더 걸었다</textPath></text><text><textPath href="#a2" startOffset="50%">조금만 이쪽으로, 네 어깨가 젖으니까</textPath></text></svg>
+    <p class="lyric"><span>조금만 이쪽으로</span><span>네 어깨가 젖으니까</span><span>그 말을 하려고</span><span>한 정거장을 더 걸었다</span></p>
+    <p class="memo">비닐우산 안에서 듣는 비는 북소리에 가깝습니다. 그래서 이 곡에는 심벌 대신 우산을 두드리는 빗방울이 들어 있습니다.</p>
+  </div></section>
+
+  <section id="ch6" class="ch c6" data-zone="5"><div class="pin">
+    <h2 class="ink" data-write="갠 새벽">갠 새벽</h2>
+    <p class="lyric"><span>밤새 쓴 이름이</span><span>유리에서 다 흘러내리고</span><span>첫차가 온다</span><span>길이 하늘을 들고 있다</span></p>
+    <p class="memo">비가 그친 네 시 반의 큰길입니다. 유리에 남은 방울이 마르는 속도로, 음과 음 사이가 천천히 멀어집니다.</p>
+  </div></section>
+
+  <section id="package" class="pack" data-zone="package"><div class="pin">
+    <svg class="rings" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+    <div class="still-life" aria-hidden="true">
+      <div class="disc"><canvas id="disc" width="900" height="900"></canvas><div class="shine"></div><i></i></div>
+      <div class="sleeve"><canvas id="cover" width="800" height="800"></canvas><div class="spine"></div></div>
+      <div class="tape"><svg id="tape" viewBox="0 0 520 332"></svg></div>
+      <div class="score"></div>
+      <div class="sill-top"></div>
+    </div>
+    <div class="cap cap1"><h2>창문을 그대로 찍은 표지</h2><p>12인치 한 장, 한 면에 세 곡씩. 표지는 이 페이지를 연 순간 당신의 창에 맺힌 비를 그대로 옮긴 것이라 열 때마다 다릅니다.</p></div>
+    <div class="cap cap2"><h2>되감을 수 있는 비</h2><p>카세트의 왼쪽 테이프는 지금 듣는 곡이 흐른 만큼 오른쪽으로 넘어갑니다. 이름표는 유리에 쓴 글씨와 같은 손으로 썼습니다.</p></div>
+    <div class="cap cap3"><h2>비를 받아 적은 병풍 악보</h2><p>여섯 폭을 펼치면 곡마다 비가 내린 모양이 나옵니다. 넷째 폭의 점은 다섯, 일곱, 여덟, 열하나 간격으로 정확히 찍혀 있습니다.</p></div>
+  </div></section>
+
+  <section id="credits" class="credits" data-zone="credits">
+    <form class="finger">
+      <label for="word">마지막 유리는 비워 두었습니다.<br>쓰고 싶은 말을 써 보세요.</label>
+      <div class="row"><input id="word" type="text" maxlength="6" placeholder="보고 싶어" autocomplete="off"><button type="submit">유리에 쓰기</button></div>
+      <p class="msg" role="status">한글 여섯 자까지. 손가락으로 직접 그어도 됩니다.</p>
+    </form>
+    <dl class="roll">
+      <div><dt>곡과 노랫말</dt><dd>물끄럼</dd></div>
+      <div><dt>피아노</dt><dd>겹쳐 울리는 사인파와 펠트 망치 소리</dd></div>
+      <div><dt>비</dt><dd>걸러 낸 잡음과 물방울 알갱이 수천 개</dd></div>
+      <div><dt>잔향</dt><dd>계산으로 지은 방 두 칸</dd></div>
+      <div><dt>거리</dt><dd>손으로 그린 간판 열일곱 장, 건물 다섯 채, 6번 버스</dd></div>
+      <div><dt>유리</dt><dd>방울마다 높이를 재서 빛을 꺾는 셰이더</dd></div>
+      <div><dt>제목 글씨</dt><dd>획순대로 움직이는 손가락 하나</dd></div>
+    </dl>
+    <p class="fine">가상의 음악가와 앨범으로 만든 데모 사이트입니다. 모든 소리는 이 브라우저가 그 자리에서 연주합니다.</p>
+  </section>
+</main>
+
+<div class="player" role="region" aria-label="재생기">
+  <button class="seek" type="button" aria-label="재생 위치 옮기기"><i></i></button>
+  <div class="ctl">
+    <button type="button" data-prev aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="M18 5v14L8 12zM5.5 5h2v14h-2z"/></svg></button>
+    <button type="button" class="big" data-play aria-label="재생"><svg viewBox="0 0 24 24"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+    <button type="button" data-next aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M6 5v14l10-7zM16.5 5h2v14h-2z"/></svg></button>
+  </div>
+  <p class="now"><b data-now>소나기</b><span data-time>0:00 / 1:57</span></p>
+  <button type="button" class="more" aria-expanded="false" aria-controls="knobs">비와 음량</button>
+  <div class="knobs" id="knobs">
+    <label class="rain-knob">비 세기<input type="range" id="rain" min="0" max="100" value="55"></label>
+    <label>음량<input type="range" id="vol" min="0" max="100" value="80"></label>
+  </div>
+</div>
+
+<script src="/play/lib/gsap-3.15.1/gsap.min.js"></script>
+<script src="/play/lib/gsap-3.15.1/ScrollTrigger.min.js"></script>
+<script src="/play/lib/gsap-3.15.1/CustomEase.min.js"></script>
+<script src="/play/lib/lenis-1.3.30/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
