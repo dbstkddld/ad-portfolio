@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>윤슬 50 시네마 렌즈 — 가상 브랜드 데모</title>
+<meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23111%27 stroke=%27%23c8643c%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#060606">
+<link rel="stylesheet" href="vendor/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#aperture">영상 건너뛰기</a>
+<header id="nav"><a class="logo" href="#top">윤슬</a><nav><a href="#aperture">조리개</a><a href="#reel">영상</a><a href="#family">렌즈</a><a href="#spec">제원</a></nav><a class="btn" href="#book">시연 예약</a></header>
+
+<main id="top">
+<section id="film"><div class="stage">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="ov hero on" data-s="0,.05"><h1><span class="m"><span>윤슬 50</span></span></h1>
+    <p class="m"><span>빛이 물에 닿는 순간을 위한<br>50mm T1.5 시네마 렌즈</span></p></div>
+  <p class="cue" data-s="0,.03" aria-hidden="true"><i></i>스크롤해서 열어 보기</p>
+  <div class="ov parts" data-s=".215,.385"><h2><span class="m"><span>나누면 열세 조각</span></span></h2><div id="labels"></div></div>
+  <div class="ov cap l" data-s=".44,.525"><h2><span class="m"><span>첫 장이</span></span><span class="m"><span>빛을 다 받습니다</span></span></h2><p>지름 68mm의 전면 유리. 렌즈 면마다 두께가 다른 코팅을 입혀, 역광에서 보라와 초록으로 되비칩니다.</p></div>
+  <div class="ov cap r" data-s=".56,.64"><h2><span class="m"><span>황동 나사가</span></span><span class="m"><span>150도를 돕니다</span></span></h2><p>0.6미터에서 무한대까지. 포커스 링이 천천히 많이 돌아서, 손끝의 1도가 화면에서 보입니다.</p></div>
+  <div class="ov cap l" data-s=".67,.745"><h2><span class="m"><span>카메라가 바뀌어도</span></span><span class="m"><span>렌즈는 그대로</span></span></h2><p>스테인리스로 깎은 PL 마운트. 네 개의 날개가 물리고, 나사 네 개가 초점 거리를 지킵니다.</p></div>
+  <div class="ov word" data-s=".955,2"><h2><span class="m"><span>윤슬</span></span></h2><p>햇빛이나 달빛에 비치어 반짝이는 잔물결.</p></div>
+  <div id="load"><span id="pct">0</span></div>
+</div></section>
+
+<section id="aperture"><div class="in"><div class="txt"><h2>직접 조여 보세요</h2>
+  <p>날개 열한 장이 원에 가깝게 닫힙니다. 활짝 열면 배경이 녹고, 조이면 멀리까지 또렷해집니다.</p>
+  <output id="tv" for="ts">T1.5</output>
+  <div class="dial"><div id="ticks" aria-hidden="true"></div><input id="ts" type="range" min="0" max="1" step="0.001" value="0" aria-label="조리개 값"></div></div>
+  <canvas id="iris" width="960" height="960" role="img" aria-label="조리개 날개가 여닫히는 렌즈 정면"></canvas></div></section>
+
+<section id="reel">
+  <article><video src="v/blue.mp4" poster="v/blue.jpg" muted loop playsinline preload="none"></video><div><h2>어둠이 잠기지 않습니다</h2><p>T1.5에서는 창 하나로 충분합니다.</p></div></article>
+  <article><video src="v/eyes.mp4" poster="v/eyes.jpg" muted loop playsinline preload="none"></video><div><h2>눈에만 머뭅니다</h2><p>속눈썹에 초점이 맞으면 귀는 이미 흐립니다.</p></div></article>
+  <article><video src="v/sun.mp4" poster="v/sun.jpg" muted loop playsinline preload="none"></video><div><h2>한낮의 볕도 부드럽습니다</h2><p>강한 빛 아래서도 살빛이 날아가지 않습니다.</p></div></article>
+</section>
+
+<section id="family"><h2>세 자루면 한 편을 찍습니다</h2><div class="fam">
+  <article><img src="s/35.webp" alt="윤슬 35mm 렌즈" loading="lazy"><div><h3>35</h3><p>공간까지 담는 화각</p><dl><dt>화각</dt><dd>39°</dd><dt>최단거리</dt><dd>0.35m</dd><dt>무게</dt><dd>1.3kg</dd></dl></div></article>
+  <article class="on"><img src="s/50.webp" alt="윤슬 50mm 렌즈" loading="lazy"><div><h3>50</h3><p>눈으로 본 그대로</p><dl><dt>화각</dt><dd>28°</dd><dt>최단거리</dt><dd>0.6m</dd><dt>무게</dt><dd>1.4kg</dd></dl></div></article>
+  <article><img src="s/85.webp" alt="윤슬 85mm 렌즈" loading="lazy"><div><h3>85</h3><p>얼굴 하나에 집중</p><dl><dt>화각</dt><dd>17°</dd><dt>최단거리</dt><dd>0.9m</dd><dt>무게</dt><dd>1.7kg</dd></dl></div></article>
+</div></section>
+
+<section id="spec"><h2>윤슬 50 제원</h2><dl>
+  <div><dt>초점 거리</dt><dd>50mm</dd></div><div><dt>조리개</dt><dd>T1.5~T22, 날개 11장</dd></div><div><dt>이미지 서클</dt><dd>46mm, 풀프레임</dd></div>
+  <div><dt>포커스 회전각</dt><dd>150°</dd></div><div><dt>최단 촬영 거리</dt><dd>0.6m</dd></div><div><dt>전면 지름</dt><dd>95mm</dd></div>
+  <div><dt>마운트</dt><dd>PL</dd></div><div><dt>무게</dt><dd>1.4kg</dd></div></dl></section>
+
+<section id="book"><picture><source media="(max-width:860px)" srcset="s/endp.webp"><img src="s/end.webp" alt="" loading="lazy"></picture><div><h2>먼저 찍어 보고<br>정하세요</h2><p>이틀 동안 세 자루를 모두 빌려 드립니다.</p>
+  <form id="f" method="dialog"><label for="nm">이름<input id="nm" name="nm" autocomplete="name" required></label><label for="em">이메일<input id="em" name="em" type="email" autocomplete="email" required></label><label for="dt">원하는 날<input id="dt" name="dt" type="date" required></label><button class="btn">시연 예약</button></form><p id="msg" role="status"></p></div></section>
+</main>
+<a class="pf-demo" href="../index.html" style="position:fixed;z-index:60;right:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:12px;line-height:1.4;text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)">가상 브랜드 콘셉트 데모 · 케이스 스터디로</a>
+<footer><p>윤슬은 실제로 없는 브랜드이고, 렌즈는 3D 렌더링입니다. 제원은 예시입니다.</p><p>영상은 Pexels의 스톡 영상이며 이 렌즈로 촬영한 것이 아닙니다.</p></footer>
+<script src="vendor/lenis.min.js"></script>
+<script src="track.js"></script><script src="main.js"></script>
+</body></html>
